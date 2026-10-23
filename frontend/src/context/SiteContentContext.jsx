@@ -254,6 +254,7 @@ function normalizeService(service, index) {
     title,
     description: service?.description?.trim() ?? "",
     linkLabel: service?.linkLabel?.trim() ?? "Explore service",
+    cardLink: service?.cardLink?.trim() ?? "",
     iconKey,
     eyebrow: service?.eyebrow?.trim() ?? "CIC Service",
     summary: service?.summary?.trim() ?? "",

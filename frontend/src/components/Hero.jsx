@@ -20,7 +20,9 @@ function Hero({ compact = false }) {
   const [hasVideo, setHasVideo] = useState(true);
   const [isPlayerOpen, setIsPlayerOpen] = useState(false);
   const [isSmartphone, setIsSmartphone] = useState(() =>
-    typeof window === "undefined" ? true : window.matchMedia("(max-width: 639px)").matches,
+    typeof window === "undefined"
+      ? true
+      : window.matchMedia("(max-width: 639px)").matches,
   );
 
   useEffect(() => {

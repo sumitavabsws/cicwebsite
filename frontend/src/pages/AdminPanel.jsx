@@ -407,6 +407,7 @@ function createServiceDraft() {
     title: "",
     description: "",
     linkLabel: "Explore service",
+    cardLink: "",
     iconKey: serviceIconOptions[0],
     eyebrow: "CIC Service",
     summary: "",
@@ -451,11 +452,8 @@ function createEmptyTenderDraft() {
     pdfFileName: "",
     pdfLabel: "View Tender PDF",
     pdfFile: null,
-    corrigendumUrl: "",
-    corrigendumFileName: "",
-    corrigendumLabel: "View Corrigendum",
-    corrigendumFile: null,
-    removeCorrigendum: false,
+    corrigenda: [],
+    newCorrigenda: [],
     fileInputKey: createId("tender-files"),
   };
 }
@@ -467,6 +465,7 @@ function createServiceDraftFromService(service) {
     title: service.title,
     description: service.description,
     linkLabel: service.linkLabel,
+    cardLink: service.cardLink ?? "",
     iconKey: service.iconKey,
     eyebrow: service.eyebrow,
     summary: service.summary,
@@ -499,6 +498,21 @@ function createTeamDraftFromItem(team) {
 }
 
 function createTenderDraftFromItem(tender) {
+  const corrigenda = Array.isArray(tender.corrigenda)
+    ? tender.corrigenda
+    : tender.corrigendumUrl
+      ? [
+          {
+            id: `corrigendum-${getFileNameFromUrl(tender.corrigendumUrl) || "1"}`,
+            url: tender.corrigendumUrl,
+            fileName:
+              tender.corrigendumFileName ??
+              getFileNameFromUrl(tender.corrigendumUrl),
+            label: tender.corrigendumLabel ?? "View Corrigendum 1",
+          },
+        ]
+      : [];
+
   return {
     id: tender.id ?? "",
     title: tender.title ?? "",
@@ -511,12 +525,13 @@ function createTenderDraftFromItem(tender) {
     pdfFileName: tender.pdfFileName ?? getFileNameFromUrl(tender.pdfUrl),
     pdfLabel: tender.pdfLabel ?? "View Tender PDF",
     pdfFile: null,
-    corrigendumUrl: tender.corrigendumUrl ?? "",
-    corrigendumFileName:
-      tender.corrigendumFileName ?? getFileNameFromUrl(tender.corrigendumUrl),
-    corrigendumLabel: tender.corrigendumLabel ?? "View Corrigendum",
-    corrigendumFile: null,
-    removeCorrigendum: false,
+    corrigenda: corrigenda.map((item, index) => ({
+      id: item.id ?? `corrigendum-${index + 1}`,
+      url: item.url ?? "",
+      fileName: item.fileName ?? getFileNameFromUrl(item.url),
+      label: item.label ?? `View Corrigendum ${index + 1}`,
+    })),
+    newCorrigenda: [],
     fileInputKey: createId("tender-files"),
   };
 }
@@ -529,6 +544,15 @@ function getFileNameFromUrl(url = "") {
   } catch {
     return url.split("?")[0].split("/").pop() || "";
   }
+}
+
+function getNextCorrigendumNumber(...collections) {
+  const labels = collections.flat().map((item) => item.label ?? "");
+  const usedNumbers = labels
+    .map((label) => label.match(/(\d+)\s*$/)?.[1])
+    .filter(Boolean)
+    .map(Number);
+  return Math.max(labels.length, ...usedNumbers, 0) + 1;
 }
 
 function createUpdateDraftFromItem(item) {
@@ -594,13 +618,17 @@ function ContentList({
   onSearchChange,
   searchPlaceholder = "Search directory",
   scrollable = false,
+  matchSiblingHeight = false,
+  emptyMessage = "No items yet.",
 }) {
   return (
     <div
       className={
-        scrollable
-          ? "flex min-h-0 flex-col rounded-3xl border border-slate-200 bg-slate-50 p-5 xl:h-[calc(100vh-12rem)]"
-          : "rounded-3xl border border-slate-200 bg-slate-50 p-5"
+        matchSiblingHeight
+          ? "flex h-[36rem] min-h-0 min-w-0 flex-col overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 p-5 xl:h-auto xl:[contain:size]"
+          : scrollable
+            ? "flex min-h-0 flex-col rounded-3xl border border-slate-200 bg-slate-50 p-5 xl:h-[calc(100vh-12rem)]"
+            : "rounded-3xl border border-slate-200 bg-slate-50 p-5"
       }
     >
       <div className="mb-4 flex items-start justify-between gap-4">
@@ -692,7 +720,7 @@ function ContentList({
           })
         ) : (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-5 text-sm text-slate-500">
-            No items yet.
+            {emptyMessage}
           </div>
         )}
       </div>
@@ -710,6 +738,19 @@ function NoticeEventManager({
   adminToken,
 }) {
   const [uploading, setUploading] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const isNotice = label === "Notice";
+  const visibleItems = useMemo(() => {
+    if (!isNotice) return items;
+    const terms = searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return items.filter((item) => {
+      const text = [item.title, item.date, item.description]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return terms.every((term) => text.includes(term));
+    });
+  }, [items, isNotice, searchQuery]);
 
   const handleNoticePdfUpload = async (event) => {
     const file = event.target.files?.[0];
@@ -857,7 +898,17 @@ function NoticeEventManager({
       <ContentList
         title={`${label} Entries`}
         description={`Edit existing ${label.toLowerCase()} items or publish a new one.`}
-        items={items}
+        items={visibleItems}
+        searchValue={searchQuery}
+        onSearchChange={isNotice ? setSearchQuery : undefined}
+        searchPlaceholder="Search notices by title, date or description"
+        scrollable={isNotice}
+        matchSiblingHeight={isNotice}
+        emptyMessage={
+          isNotice && searchQuery.trim()
+            ? "No notices match your search."
+            : "No items yet."
+        }
         getMeta={(item) => ({
           title: item.title,
           subtitle: item.date,
@@ -873,7 +924,7 @@ function NoticeEventManager({
 
       <form
         onSubmit={handleSave}
-        className="grid gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
+        className={`grid gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm ${isNotice ? "self-start" : ""}`}
       >
         <div className="flex items-center justify-between gap-3">
           <h3 className="text-lg font-semibold text-slate-900">
@@ -1128,6 +1179,7 @@ function ServiceManager({
       title,
       description: draft.description.trim(),
       linkLabel: draft.linkLabel.trim() || "Explore service",
+      cardLink: draft.cardLink?.trim() ?? "",
       iconKey: draft.iconKey,
       eyebrow: draft.eyebrow.trim() || "CIC Service",
       summary: draft.summary.trim(),
@@ -1949,6 +2001,23 @@ function TenderManager({
   adminToken,
 }) {
   const [saving, setSaving] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const visibleTenders = useMemo(() => {
+    const terms = searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return tenders.filter((tender) => {
+      const searchableText = [
+        tender.title,
+        tender.refNo,
+        tender.startDate,
+        tender.endDate,
+        tender.bidOpeningDate,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return terms.every((term) => searchableText.includes(term));
+    });
+  }, [tenders, searchQuery]);
 
   const handlePdfChange = (event) => {
     const file = event.target.files?.[0];
@@ -1978,29 +2047,39 @@ function TenderManager({
   };
 
   const handleCorrigendumChange = (event) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
+    const files = Array.from(event.target.files ?? []);
+    if (!files.length) return;
 
-    if (
-      file.type !== "application/pdf" &&
-      !file.name.toLowerCase().endsWith(".pdf")
-    ) {
+    const invalidFile = files.find(
+      (file) =>
+        file.type !== "application/pdf" &&
+        !file.name.toLowerCase().endsWith(".pdf"),
+    );
+    if (invalidFile) {
       event.target.value = "";
-      setDraft((currentDraft) => ({
-        ...currentDraft,
-        corrigendumFile: null,
-      }));
       setMessage({
         type: "error",
-        text: "Please upload a valid corrigendum PDF file.",
+        text: `${invalidFile.name} is not a valid corrigendum PDF file.`,
       });
       return;
     }
 
     setDraft((currentDraft) => ({
       ...currentDraft,
-      corrigendumFile: file,
-      removeCorrigendum: false,
+      newCorrigenda: [
+        ...currentDraft.newCorrigenda,
+        ...files.map((file, index) => ({
+          id: createId("new-corrigendum"),
+          file,
+          label: `View Corrigendum ${
+            getNextCorrigendumNumber(
+              currentDraft.corrigenda,
+              currentDraft.newCorrigenda,
+            ) + index
+          }`,
+        })),
+      ],
+      fileInputKey: createId("tender-files"),
     }));
     setMessage(null);
   };
@@ -2026,17 +2105,23 @@ function TenderManager({
       bidOpeningDate: draft.bidOpeningDate.trim(),
       corrigendumDetails: draft.corrigendumDetails.trim(),
       pdfLabel: draft.pdfLabel.trim() || "View Tender PDF",
-      corrigendumLabel:
-        draft.corrigendumLabel.trim() || "View Corrigendum",
-      removeCorrigendum: draft.removeCorrigendum,
+      corrigenda: draft.corrigenda.map((item, index) => ({
+        id: item.id,
+        label: item.label.trim() || `View Corrigendum ${index + 1}`,
+      })),
+      newCorrigenda: draft.newCorrigenda.map((item, index) => ({
+        label:
+          item.label.trim() ||
+          `View Corrigendum ${draft.corrigenda.length + index + 1}`,
+      })),
     };
 
     const formData = new FormData();
     formData.append("data", JSON.stringify(tenderData));
     if (draft.pdfFile) formData.append("tenderPdf", draft.pdfFile);
-    if (draft.corrigendumFile) {
-      formData.append("corrigendumPdf", draft.corrigendumFile);
-    }
+    draft.newCorrigenda.forEach((item) =>
+      formData.append("corrigendaPdf", item.file),
+    );
 
     setSaving(true);
 
@@ -2101,7 +2186,15 @@ function TenderManager({
       <ContentList
         title="Tender Entries"
         description="Edit published tenders or float a new tender."
-        items={tenders}
+        items={visibleTenders}
+        searchValue={searchQuery}
+        onSearchChange={setSearchQuery}
+        searchPlaceholder="Search tenders by title, reference or date"
+        scrollable
+        matchSiblingHeight
+        emptyMessage={
+          searchQuery.trim() ? "No tenders match your search." : "No tenders yet."
+        }
         getMeta={(item) => ({
           title: item.title,
           subtitle: item.refNo ? `Ref No: ${item.refNo}` : "Ref No pending",
@@ -2120,7 +2213,7 @@ function TenderManager({
 
       <form
         onSubmit={handleSave}
-        className="grid gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
+        className="grid self-start gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"
       >
         <div className="flex items-center justify-between gap-3">
           <h3 className="text-lg font-semibold text-slate-900">
@@ -2260,105 +2353,143 @@ function TenderManager({
 
         <fieldset className="grid gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
           <legend className="px-2 text-sm font-semibold text-slate-800">
-            Corrigendum document
+            Corrigendum documents
           </legend>
 
-          <div className="grid gap-3 md:grid-cols-[1fr_auto] md:items-end">
-            <label className="grid gap-2 text-sm font-medium text-slate-700">
-              Button Label
-              <input
-                value={draft.corrigendumLabel}
-                onChange={(event) =>
-                  setDraft((currentDraft) => ({
-                    ...currentDraft,
-                    corrigendumLabel: event.target.value,
-                  }))
-                }
-                className="rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-cicBlue"
-              />
-            </label>
-
-            <label className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-[#2e207f] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#17107a]">
-              Corrigendum Upload
-              <input
-                key={`${draft.fileInputKey}-corrigendum`}
-                type="file"
-                accept="application/pdf,.pdf"
-                onChange={handleCorrigendumChange}
-                className="sr-only"
-              />
-            </label>
-          </div>
-
-          {draft.corrigendumFile ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-blue-50 px-4 py-3 text-sm text-slate-700">
-              <span>
-                Selected corrigendum: <strong>{draft.corrigendumFile.name}</strong>
-              </span>
-              <button
-                type="button"
-                onClick={() =>
-                  setDraft((currentDraft) => ({
-                    ...currentDraft,
-                    corrigendumFile: null,
-                    fileInputKey: createId("tender-files"),
-                  }))
-                }
-                className="font-semibold text-red-700 hover:underline"
-              >
-                Clear selection
-              </button>
+          {draft.corrigenda.length ? (
+            <div className="grid gap-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+                Published corrigenda
+              </p>
+              {draft.corrigenda.map((item, index) => (
+                <div
+                  key={item.id}
+                  className="grid gap-3 rounded-xl border border-slate-200 bg-white p-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end"
+                >
+                  <div className="grid min-w-0 gap-3">
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="truncate text-sm font-semibold text-cicBlue underline-offset-4 hover:underline"
+                    >
+                      Corrigendum {index + 1}: {item.fileName || "View PDF"}
+                    </a>
+                    <label className="grid gap-2 text-sm font-medium text-slate-700">
+                      Public Button Label
+                      <input
+                        value={item.label}
+                        onChange={(event) =>
+                          setDraft((currentDraft) => ({
+                            ...currentDraft,
+                            corrigenda: currentDraft.corrigenda.map(
+                              (corrigendum) =>
+                                corrigendum.id === item.id
+                                  ? {
+                                      ...corrigendum,
+                                      label: event.target.value,
+                                    }
+                                  : corrigendum,
+                            ),
+                          }))
+                        }
+                        className="rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-cicBlue"
+                      />
+                    </label>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDraft((currentDraft) => ({
+                        ...currentDraft,
+                        corrigenda: currentDraft.corrigenda.filter(
+                          (corrigendum) => corrigendum.id !== item.id,
+                        ),
+                      }))
+                    }
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 px-4 py-3 text-sm font-semibold text-red-700 transition hover:bg-red-50"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    Remove
+                  </button>
+                </div>
+              ))}
             </div>
           ) : null}
 
-          {draft.corrigendumUrl && !draft.removeCorrigendum ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-              <a
-                href={draft.corrigendumUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="font-semibold text-cicBlue underline-offset-4 hover:underline"
-              >
-                Current corrigendum: {draft.corrigendumFileName || "View PDF"}
-              </a>
-              <button
-                type="button"
-                onClick={() =>
-                  setDraft((currentDraft) => ({
-                    ...currentDraft,
-                    corrigendumFile: null,
-                    removeCorrigendum: true,
-                    fileInputKey: createId("tender-files"),
-                  }))
-                }
-                className="font-semibold text-red-700 hover:underline"
-              >
-                Remove current corrigendum
-              </button>
+          {draft.newCorrigenda.length ? (
+            <div className="grid gap-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+                Ready to upload
+              </p>
+              {draft.newCorrigenda.map((item, index) => (
+                <div
+                  key={item.id}
+                  className="grid gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end"
+                >
+                  <div className="grid min-w-0 gap-3">
+                    <p className="truncate text-sm text-slate-700">
+                      New corrigendum {draft.corrigenda.length + index + 1}:{" "}
+                      <strong>{item.file.name}</strong>
+                    </p>
+                    <label className="grid gap-2 text-sm font-medium text-slate-700">
+                      Public Button Label
+                      <input
+                        value={item.label}
+                        onChange={(event) =>
+                          setDraft((currentDraft) => ({
+                            ...currentDraft,
+                            newCorrigenda: currentDraft.newCorrigenda.map(
+                              (corrigendum) =>
+                                corrigendum.id === item.id
+                                  ? {
+                                      ...corrigendum,
+                                      label: event.target.value,
+                                    }
+                                  : corrigendum,
+                            ),
+                          }))
+                        }
+                        className="rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-cicBlue"
+                      />
+                    </label>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setDraft((currentDraft) => ({
+                        ...currentDraft,
+                        newCorrigenda: currentDraft.newCorrigenda.filter(
+                          (corrigendum) => corrigendum.id !== item.id,
+                        ),
+                      }))
+                    }
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-3 text-sm font-semibold text-red-700 transition hover:bg-red-50"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    Clear
+                  </button>
+                </div>
+              ))}
             </div>
           ) : null}
 
-          {draft.removeCorrigendum ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
-              <span>The current corrigendum will be removed when you save.</span>
-              <button
-                type="button"
-                onClick={() =>
-                  setDraft((currentDraft) => ({
-                    ...currentDraft,
-                    removeCorrigendum: false,
-                  }))
-                }
-                className="font-semibold underline-offset-4 hover:underline"
-              >
-                Undo
-              </button>
-            </div>
-          ) : null}
+          <label className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-[#2e207f] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#17107a]">
+            <Plus className="mr-2 h-4 w-4" />
+            Add Corrigendum PDF(s)
+            <input
+              key={`${draft.fileInputKey}-corrigenda`}
+              type="file"
+              accept="application/pdf,.pdf"
+              multiple
+              onChange={handleCorrigendumChange}
+              className="sr-only"
+            />
+          </label>
 
           <p className="text-xs leading-5 text-slate-500">
-            Selecting a file does not change the live website. The document is
-            uploaded together with the tender only after you click save.
+            You may select one or several PDFs. Additions, label changes, and
+            removals affect the live website only after you save the tender.
           </p>
         </fieldset>
 

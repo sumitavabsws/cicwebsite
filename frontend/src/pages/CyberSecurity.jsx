@@ -49,8 +49,7 @@ function CyberSecurity() {
         if (isMounted) setResourceFiles(Array.isArray(files) ? files : []);
       })
       .catch(() => {
-        if (isMounted)
-          setResourceError("Unable to load the resource library.");
+        if (isMounted) setResourceError("Unable to load the resource library.");
       })
       .finally(() => {
         if (isMounted) setResourceLoading(false);
@@ -79,7 +78,7 @@ function CyberSecurity() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              {Object.entries(cyberSections).map(([key, item]) =>
+              {Object.entries(cyberSections).map(([key, item]) => (
                 <NavLink
                   key={key}
                   to={`/cyber-security/${key}`}
@@ -92,13 +91,15 @@ function CyberSecurity() {
                   }
                 >
                   {item.label}
-                </NavLink>,
-              )}
+                </NavLink>
+              ))}
             </div>
           </div>
 
           <div className="border-t border-slate-200 pt-6 xl:border-l xl:border-t-0 xl:pl-10 xl:pt-0">
-            {["safeguards", "awareness", "guideline"].includes(activeSection) ? (
+            {["safeguards", "awareness", "guideline"].includes(
+              activeSection,
+            ) ? (
               <section>
                 {/* <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
                   <h2 className="text-xl font-bold text-slate-900">

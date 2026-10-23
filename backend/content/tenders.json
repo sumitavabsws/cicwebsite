@@ -1,39 +1,193 @@
 [
   {
+    "id": "tender-1792135805162-445f94",
+    "title": "Procurement of GraphPad Prism v10 Software  (50 Academic-Use Cloud-Based Licences for One Year)",
+    "refNo": "IIT/CIC/GRAPHPAD/PAC/2026-2027/36",
+    "startDate": "16 Oct 2026 01:00 PM",
+    "endDate": "9 Nov 2026 01:00 PM",
+    "bidOpeningDate": "9 Nov 2026 05:00 PM",
+    "corrigendumDetails": "",
+    "pdfLabel": "View Tender PDF",
+    "pdfUrl": "/api/assets/r_d36fe83325f0e173dd5d8cf9",
+    "pdfFileName": "16-10-2026 GraphPad Prism Tender.pdf",
+    "corrigenda": []
+  },
+  {
+    "id": "tender-1791985221897-231aff",
+    "title": "Procurement of Identity based secure network edge policy Enforcement system",
+    "refNo": "IIT/CIC/IBNE/2026-27/34",
+    "startDate": "14 Oct 2026 03:00 PM",
+    "endDate": "17 Nov 2026 01:00 PM",
+    "bidOpeningDate": "17 Nov 2026 04:30 PM",
+    "corrigendumDetails": "",
+    "pdfLabel": "View Tender PDF",
+    "pdfUrl": "/api/assets/r_fce515c6906ade21e8569eae",
+    "pdfFileName": "1791972821_26659  IITCICIBNE2026-2734.pdf",
+    "corrigenda": []
+  },
+  {
+    "id": "tender-1791964001228-e1aec6",
+    "title": "PAC Procurement of Schr\u00f6dinger Life Sciences Suite and Materials Science Suite with hosted licensing and administrative control for one year",
+    "refNo": "IIT/CIC/SCHRODINGER/2026-27/35",
+    "startDate": "12 Oct 2026 01:00 PM",
+    "endDate": "6 Nov 2026 01:00 PM",
+    "bidOpeningDate": "6 Nov 2026 05:00 PM",
+    "corrigendumDetails": "",
+    "pdfLabel": "View Tender PDF",
+    "pdfUrl": "/api/assets/r_60c74b8d43db759af81ed598",
+    "pdfFileName": "12-10-2026 Schrodinger Tender.pdf",
+    "corrigenda": []
+  },
+  {
+    "id": "tender-1790856576192-d63ed2",
+    "title": "Procurement of the Web Application Firewall (WAF)",
+    "refNo": "IIT/CIC/WAF/2026-27/30",
+    "startDate": "30 Sep 2026 02:00 PM",
+    "endDate": "28 Oct 2026 03:00 PM",
+    "bidOpeningDate": "28 Oct 2026 04:00 PM",
+    "corrigendumDetails": "",
+    "pdfLabel": "View Tender PDF",
+    "pdfUrl": "/api/assets/r_bdadc235bccef9b704003500",
+    "pdfFileName": "Procurement of the Web Application Firewall (WAF).pdf",
+    "corrigenda": [
+      {
+        "id": "corrigendum-c5bbc459aa75441887d255e38fa0deec",
+        "url": "/api/assets/r_a12f9b0c781aaf2dbaf3b024",
+        "fileName": "Corrigendum-1 WAF.pdf",
+        "label": "View Corrigendum 1"
+      }
+    ]
+  },
+  {
+    "id": "tender-1790856188730-6c1b2a",
+    "title": "Procurement of NKN Last-Mile Edge Routing, Gateway Switching and Associated Optical Interface Equipment",
+    "refNo": "IIT/CIC/NKN/2026-27/27",
+    "startDate": "22 Sep 2026 05:00 PM",
+    "endDate": "27 Oct 2026 01:00 PM",
+    "bidOpeningDate": "27 Oct 2026 04:30 PM",
+    "corrigendumDetails": "",
+    "pdfLabel": "View Tender PDF",
+    "pdfUrl": "/api/assets/r_abbe67f1f063424c7cf0abcc",
+    "pdfFileName": "Procurement of NKN Last-Mile Edge Routing, Gateway Switching and Associated Optical Interface Equipment.pdf",
+    "corrigenda": [
+      {
+        "id": "corrigendum-e6566bb24cd1403d85ebdcafa064a331",
+        "url": "/api/assets/r_9051eeccaf69505e5b3a8521",
+        "fileName": "26631 CorriIITCICNKN2026-2727.pdf",
+        "label": "View Corrigendum 1"
+      },
+      {
+        "id": "corrigendum-c386bb9844824b30a0066c4e6b6bea5d",
+        "url": "/api/assets/r_bedc5069784e400bcf8b8d2c",
+        "fileName": "26654 CorriIITCICNKN2026-2727.pdf",
+        "label": "View Corrigendum 2"
+      }
+    ]
+  },
+  {
+    "id": "tender-1790606339669-5e03ff",
+    "title": "Procurement of BioRender Academic Institution plan cloud-based subscription (150 seats) for one-year term for academic use with 12,000 Academic AI Credits",
+    "refNo": "IIT/CIC/BIORENDER/2026-27/32",
+    "startDate": "28 Sep 2026 01:00 PM",
+    "endDate": "28 Oct 2026 03:00 PM",
+    "bidOpeningDate": "28 Oct 2026 04:00 PM",
+    "corrigendumDetails": "",
+    "pdfLabel": "View Tender PDF",
+    "pdfUrl": "/api/assets/r_fbad393b51b4dfa02486259c",
+    "pdfFileName": "28-09-2026 BioRender Tender.pdf",
+    "corrigenda": []
+  },
+  {
+    "id": "tender-1790606230883-47818d",
+    "title": "Proposal for Procurement of IBM SPSS Statistics and IBM SPSS AMOS Licenses",
+    "refNo": "IIT/CIC/IBMSPSS/PAC/2026-27/31",
+    "startDate": "28 Sep 2026 01:00 PM",
+    "endDate": "28 Oct 2026 03:00 PM",
+    "bidOpeningDate": "28 Oct 2026 05:00 PM",
+    "corrigendumDetails": "",
+    "pdfLabel": "View Tender PDF",
+    "pdfUrl": "/api/assets/r_650e076efa5019dcbf533314",
+    "pdfFileName": "28-09-2026 IBM SPSS Tender.pdf",
+    "corrigenda": [
+      {
+        "id": "corrigendum-08b77bac2c48418a8e4f5dbae35c46fa",
+        "url": "/api/assets/r_8972d3bd3341d1c01149714e",
+        "fileName": "26636 CorriIITCICIBMSPSSPAC2026-2731.pdf",
+        "label": "View Corrigendum 1"
+      }
+    ]
+  },
+  {
     "id": "tender-1789050075557-6def43",
     "title": "Procurement of Indo ESRI Institutional Agreement License for ArcGIS Software Suite (CampusWide License) for the period of 3 Years",
     "refNo": "PAC Notice no. IIT/CIC/ARCGIS/PAC/2026-27/24 dated: 03.09.2026",
     "startDate": "3 Sep 2026 05:00 PM",
-    "endDate": "24 Sep 2026 04:00 PM",
-    "bidOpeningDate": "24 Sep 2026 05:00 PM",
+    "endDate": "28 Sep 2026 04:00 PM",
+    "bidOpeningDate": "28 Sep 2026 05:00 PM",
     "corrigendumDetails": "",
     "pdfLabel": "View Tender PDF",
     "pdfUrl": "/api/assets/r_b394de43a6ab68eaddb2ae13",
-    "pdfFileName": "ArcGIS PAC Tender.pdf"
+    "pdfFileName": "ArcGIS PAC Tender.pdf",
+    "corrigenda": [
+      {
+        "id": "corrigendum-r_1c6bef694e669b52c9862bc9",
+        "url": "/api/assets/r_1c6bef694e669b52c9862bc9",
+        "fileName": "26604 CorriIITCICARCGISPAC2026-2724.pdf",
+        "label": "View Corrigendum 1"
+      }
+    ]
   },
   {
     "id": "tender-1789049924419-cfbb55",
     "title": "Procurement of Cambridge Structural Database (CSD) Enterprise Campus License",
     "refNo": "PAC Notice no. IIT/CIC/CSD/PAC/2026-27/26 dated: 10.09.2026",
     "startDate": "10 Sep 2026 11:45 AM",
-    "endDate": "1 Oct 2026 04:00 PM",
-    "bidOpeningDate": "1 Oct 2026 05:00 PM",
+    "endDate": "7 Oct 2026 04:00 PM",
+    "bidOpeningDate": "7 Oct 2026 05:00 PM",
     "corrigendumDetails": "",
     "pdfLabel": "View Tender PDF",
     "pdfUrl": "/api/assets/r_3f78b0522485762cb83f4f3f",
-    "pdfFileName": "CSD Tender.pdf"
+    "pdfFileName": "CSD Tender.pdf",
+    "corrigenda": [
+      {
+        "id": "corrigendum-e9c722523b7444f9870b2c17b866b5c9",
+        "url": "/api/assets/r_be1382e859a1fccaa039bf2f",
+        "fileName": "01-10-2026 CSD Corrigendum.pdf",
+        "label": "View Corrigendum 1"
+      }
+    ]
   },
   {
     "id": "tender-1787914310915-y6o0sw",
     "title": "Procurement for the upgradation of existing compute infrastructure of CIC",
     "refNo": "IIT/CIC/Compute/2026-27/23",
     "startDate": "28 Aug 2026 12:00 PM",
-    "endDate": "24 Sep 2026 03:00 PM",
-    "bidOpeningDate": "24 Sep 2026 04:00 PM",
+    "endDate": "5 Oct 2026 03:00 PM",
+    "bidOpeningDate": "5 Oct 2026 04:30 PM",
     "corrigendumDetails": "",
     "pdfUrl": "/api/assets/r_dUsWAvYhPkThwRYP",
     "pdfFileName": "28-08-2026 Procurement for the upgradation of existing compute infrastructure of CIC Tender.pdf",
-    "pdfLabel": "View Tender PDF"
+    "pdfLabel": "View Tender PDF",
+    "corrigenda": [
+      {
+        "id": "corrigendum-r_3f3e59cba02d680208b5c550",
+        "url": "/api/assets/r_3f3e59cba02d680208b5c550",
+        "fileName": "Corrigendum-1 for Compute Infrastructure at CIC.pdf",
+        "label": "View Corrigendum 1"
+      },
+      {
+        "id": "corrigendum-6db97264c06d48f894ba6d9c7986f236",
+        "url": "/api/assets/r_3f17fd4397f1fa67fd65f8f2",
+        "fileName": "Corrigendum-2 for Compute Infrastructure at CIC.pdf",
+        "label": "View Corrigendum 2"
+      },
+      {
+        "id": "corrigendum-563e6cbb5f154615b48c80ee4c9854e4",
+        "url": "/api/assets/r_88cd179cc9d9b1fa48e3973e",
+        "fileName": "Corrigendum-3 for Compute Infrastructure at CIC.pdf",
+        "label": "View Corrigendum 3"
+      }
+    ]
   },
   {
     "id": "tender-1787840894692-4lfjog",
@@ -46,9 +200,14 @@
     "pdfUrl": "/api/assets/r_QOVNQGCc1HRzt3Gj",
     "pdfFileName": "20-08-2026 Ekahu Tender.pdf",
     "pdfLabel": "View Tender PDF",
-    "corrigendumUrl": "/api/assets/r_ea2e88e320060bd00ad19e71",
-    "corrigendumFileName": "Corrigendum-1 for Procurement of Ekahau AI Pro Bundle.pdf",
-    "corrigendumLabel": "View Corrigendum"
+    "corrigenda": [
+      {
+        "id": "corrigendum-r_ea2e88e320060bd00ad19e71",
+        "url": "/api/assets/r_ea2e88e320060bd00ad19e71",
+        "fileName": "Corrigendum-1 for Procurement of Ekahau AI Pro Bundle.pdf",
+        "label": "View Corrigendum 1"
+      }
+    ]
   },
   {
     "id": "tender-1787840775837-z4ndrd",
@@ -60,7 +219,8 @@
     "corrigendumDetails": "",
     "pdfUrl": "/api/assets/r_Mnewg0yKkAdOxmz",
     "pdfFileName": "19-08-2026 Procurement of IP-PBX System and Voice Gateways Tender.pdf",
-    "pdfLabel": "View Tender PDF"
+    "pdfLabel": "View Tender PDF",
+    "corrigenda": []
   },
   {
     "id": "tender-1787840560565-667ecm",
@@ -72,7 +232,8 @@
     "corrigendumDetails": "",
     "pdfUrl": "/api/assets/r_UDuevZ8Akm0ocd7",
     "pdfFileName": "19-08-2026 VASP 20 User Licence Tender.pdf",
-    "pdfLabel": "View Tender PDF"
+    "pdfLabel": "View Tender PDF",
+    "corrigenda": []
   },
   {
     "id": "tender-1787839620709-1v2p62",
@@ -85,9 +246,14 @@
     "pdfUrl": "/api/assets/r_Nflgms4A9ymp7vIb",
     "pdfLabel": "View Tender PDF",
     "pdfFileName": "1786609978_f3b37753541e1c3a05e7.pdf",
-    "corrigendumUrl": "/api/assets/r_cff635ced63dff0056c4a4a0",
-    "corrigendumFileName": "26559 Corri IITCICSTATA2026-2717.pdf",
-    "corrigendumLabel": "View Corrigendum"
+    "corrigenda": [
+      {
+        "id": "corrigendum-r_cff635ced63dff0056c4a4a0",
+        "url": "/api/assets/r_cff635ced63dff0056c4a4a0",
+        "fileName": "26559 Corri IITCICSTATA2026-2717.pdf",
+        "label": "View Corrigendum 1"
+      }
+    ]
   },
   {
     "id": "ai-software-tender-2026",
@@ -98,6 +264,7 @@
     "bidOpeningDate": "02 Jul 2026 04:00 PM",
     "corrigendumDetails": "",
     "pdfUrl": "/api/assets/r_9MPiLKPyLFHfNf",
-    "pdfLabel": "View Tender PDF"
+    "pdfLabel": "View Tender PDF",
+    "corrigenda": []
   }
 ]

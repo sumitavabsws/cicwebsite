@@ -701,10 +701,58 @@ def write_teams(teams: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return teams
 
 
+def normalize_tender_corrigenda(tender: dict[str, Any]) -> dict[str, Any]:
+    normalized = dict(tender)
+    corrigenda: list[dict[str, str]] = []
+    raw_corrigenda = tender.get("corrigenda")
+
+    if isinstance(raw_corrigenda, list):
+        used_ids: set[str] = set()
+        for index, item in enumerate(raw_corrigenda):
+            if not isinstance(item, dict):
+                continue
+            url = str(item.get("url", "")).strip()
+            if not url:
+                continue
+            item_id = str(item.get("id", "")).strip() or f"corrigendum-{index + 1}"
+            if item_id in used_ids:
+                item_id = f"{item_id}-{index + 1}"
+            used_ids.add(item_id)
+            corrigenda.append(
+                {
+                    "id": item_id,
+                    "url": url,
+                    "fileName": str(item.get("fileName", "")).strip(),
+                    "label": str(item.get("label", "")).strip()
+                    or f"View Corrigendum {index + 1}",
+                }
+            )
+    else:
+        legacy_url = str(tender.get("corrigendumUrl", "")).strip()
+        if legacy_url:
+            public_id = Path(urlsplit(legacy_url).path).name
+            corrigenda.append(
+                {
+                    "id": f"corrigendum-{public_id or '1'}",
+                    "url": legacy_url,
+                    "fileName": str(tender.get("corrigendumFileName", "")).strip(),
+                    "label": str(tender.get("corrigendumLabel", "")).strip()
+                    or "View Corrigendum 1",
+                }
+            )
+
+    normalized["corrigenda"] = corrigenda
+    normalized.pop("corrigendumUrl", None)
+    normalized.pop("corrigendumFileName", None)
+    normalized.pop("corrigendumLabel", None)
+    return normalized
+
+
 def read_tenders() -> list[dict[str, Any]]:
     ensure_tenders_file()
     with TENDERS_FILE.open("r", encoding="utf-8") as file:
-        return json.load(file)
+        tenders = json.load(file)
+    return [normalize_tender_corrigenda(tender) for tender in tenders]
 
 
 def persist_tenders_file(tenders: list[dict[str, Any]]) -> None:
@@ -727,18 +775,22 @@ def remove_unreferenced_tender_pdfs(tenders: list[dict[str, Any]]) -> None:
     referenced_filenames = set()
 
     for tender in tenders:
-        for url_field, filename_field in (
-            ("pdfUrl", "pdfFileName"),
-            ("corrigendumUrl", "corrigendumFileName"),
-        ):
-            resource_path = urlsplit(tender.get(url_field, "")).path
+        documents = [
+            {
+                "url": tender.get("pdfUrl", ""),
+                "fileName": tender.get("pdfFileName", ""),
+            },
+            *tender.get("corrigenda", []),
+        ]
+        for document in documents:
+            resource_path = urlsplit(str(document.get("url", ""))).path
             if resource_path.startswith("/api/assets/"):
                 record = get_record_by_public_id(Path(resource_path).name)
                 if record and record["storage"].startswith("resources/tenders/"):
                     referenced_filenames.add(Path(record["storage"]).name.casefold())
                     continue
 
-            legacy_filename = tender.get(filename_field, "")
+            legacy_filename = str(document.get("fileName", ""))
             if legacy_filename:
                 referenced_filenames.add(Path(legacy_filename).name.casefold())
 
@@ -773,10 +825,61 @@ def parse_tender_form(data: str) -> dict[str, Any]:
             "bidOpeningDate",
             "corrigendumDetails",
             "pdfLabel",
-            "corrigendumLabel",
         )
     }
-    normalized["removeCorrigendum"] = payload.get("removeCorrigendum") is True
+
+    raw_corrigenda = payload.get("corrigenda", [])
+    if not isinstance(raw_corrigenda, list):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Corrigenda details must be a list.",
+        )
+    normalized["corrigenda"] = []
+    for item in raw_corrigenda:
+        if not isinstance(item, dict):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Each corrigendum entry must be an object.",
+            )
+        item_id = str(item.get("id", "")).strip()
+        if not item_id:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Each existing corrigendum must have an identifier.",
+            )
+        normalized["corrigenda"].append(
+            {
+                "id": item_id,
+                "label": str(item.get("label", "")).strip()
+                or "View Corrigendum",
+            }
+        )
+
+    raw_new_corrigenda = payload.get("newCorrigenda", [])
+    if not isinstance(raw_new_corrigenda, list):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="New corrigenda details must be a list.",
+        )
+    normalized["newCorrigenda"] = []
+    for index, item in enumerate(raw_new_corrigenda):
+        if not isinstance(item, dict):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Each new corrigendum entry must be an object.",
+            )
+        normalized["newCorrigenda"].append(
+            {
+                "label": str(item.get("label", "")).strip()
+                or f"View Corrigendum {len(raw_corrigenda) + index + 1}",
+            }
+        )
+
+    if len(normalized["corrigenda"]) + len(normalized["newCorrigenda"]) > 50:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="A tender can contain at most 50 corrigenda.",
+        )
 
     if not normalized["title"]:
         raise HTTPException(
@@ -785,9 +888,6 @@ def parse_tender_form(data: str) -> dict[str, Any]:
         )
 
     normalized["pdfLabel"] = normalized["pdfLabel"] or "View Tender PDF"
-    normalized["corrigendumLabel"] = (
-        normalized["corrigendumLabel"] or "View Corrigendum"
-    )
     return normalized
 
 
@@ -818,6 +918,17 @@ async def read_tender_pdf(upload: UploadFile | None, label: str) -> tuple[bytes,
         )
 
     return file_bytes, original_name
+
+
+async def read_tender_pdfs(
+    uploads: list[UploadFile] | None, label: str
+) -> list[tuple[bytes, str]]:
+    documents: list[tuple[bytes, str]] = []
+    for upload in uploads or []:
+        document = await read_tender_pdf(upload, label)
+        if document is not None:
+            documents.append(document)
+    return documents
 
 
 def store_tender_document(
@@ -1006,7 +1117,7 @@ def save_tender_mutation(
     tender_id: str | None,
     payload: dict[str, Any],
     tender_pdf: tuple[bytes, str] | None,
-    corrigendum_pdf: tuple[bytes, str] | None,
+    corrigendum_pdfs: list[tuple[bytes, str]],
 ) -> list[dict[str, Any]]:
     with TENDERS_LOCK:
         tenders = read_tenders()
@@ -1029,6 +1140,11 @@ def save_tender_mutation(
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Tender PDF is required.",
+            )
+        if len(corrigendum_pdfs) != len(payload["newCorrigenda"]):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Corrigendum files and their details do not match.",
             )
 
         created_paths: list[Path] = []
@@ -1063,32 +1179,49 @@ def save_tender_mutation(
                 next_tender["pdfUrl"] = public_url(resource)
                 next_tender["pdfFileName"] = tender_pdf[1]
 
-            if corrigendum_pdf is not None:
-                existing_resource = tender_resource_record(existing, "corrigendumUrl")
-                if existing_resource is not None:
-                    resource, replacement = stage_managed_resource_replacement(
-                        existing_resource,
-                        corrigendum_pdf[0],
-                        corrigendum_pdf[1],
-                    )
-                    staged_replacements.append(replacement)
-                else:
-                    path, resource = store_tender_document(
-                        corrigendum_pdf[0], corrigendum_pdf[1], "corrigendum"
-                    )
-                    created_paths.append(path)
-                next_tender["corrigendumUrl"] = public_url(resource)
-                next_tender["corrigendumFileName"] = corrigendum_pdf[1]
-                next_tender["corrigendumLabel"] = payload["corrigendumLabel"]
-            elif payload["removeCorrigendum"]:
-                existing_resource = tender_resource_record(existing, "corrigendumUrl")
-                if existing_resource is not None:
-                    resources_to_remove.append(existing_resource)
-                next_tender.pop("corrigendumUrl", None)
-                next_tender.pop("corrigendumFileName", None)
-                next_tender.pop("corrigendumLabel", None)
-            elif next_tender.get("corrigendumUrl"):
-                next_tender["corrigendumLabel"] = payload["corrigendumLabel"]
+            existing_corrigenda = {
+                item["id"]: item for item in existing.get("corrigenda", [])
+            }
+            retained_corrigenda: list[dict[str, str]] = []
+            retained_ids: set[str] = set()
+            for requested in payload["corrigenda"]:
+                item = existing_corrigenda.get(requested["id"])
+                if item is None or requested["id"] in retained_ids:
+                    continue
+                retained_ids.add(requested["id"])
+                retained_corrigenda.append(
+                    {
+                        **item,
+                        "label": requested["label"],
+                    }
+                )
+
+            for item_id, item in existing_corrigenda.items():
+                if item_id in retained_ids:
+                    continue
+                resource = tender_resource_record(item, "url")
+                if resource is not None:
+                    resources_to_remove.append(resource)
+
+            next_corrigenda = retained_corrigenda
+            for index, corrigendum_pdf in enumerate(corrigendum_pdfs):
+                path, resource = store_tender_document(
+                    corrigendum_pdf[0], corrigendum_pdf[1], "corrigendum"
+                )
+                created_paths.append(path)
+                next_corrigenda.append(
+                    {
+                        "id": f"corrigendum-{uuid.uuid4().hex}",
+                        "url": public_url(resource),
+                        "fileName": corrigendum_pdf[1],
+                        "label": payload["newCorrigenda"][index]["label"],
+                    }
+                )
+
+            next_tender["corrigenda"] = next_corrigenda
+            next_tender.pop("corrigendumUrl", None)
+            next_tender.pop("corrigendumFileName", None)
+            next_tender.pop("corrigendumLabel", None)
 
             next_tenders = list(tenders)
             if existing_index is None:
@@ -1873,13 +2006,15 @@ def get_tenders() -> list[dict[str, Any]]:
 async def create_tender(
     data: str = Form(...),
     tender_pdf: UploadFile = File(..., alias="tenderPdf"),
-    corrigendum_pdf: UploadFile | None = File(None, alias="corrigendumPdf"),
+    corrigenda_pdf: list[UploadFile] | None = File(None, alias="corrigendaPdf"),
     _: str = Depends(require_admin),
 ) -> list[dict[str, Any]]:
     payload = parse_tender_form(data)
     tender_document = await read_tender_pdf(tender_pdf, "tender")
-    corrigendum_document = await read_tender_pdf(corrigendum_pdf, "corrigendum")
-    return save_tender_mutation(None, payload, tender_document, corrigendum_document)
+    corrigendum_documents = await read_tender_pdfs(corrigenda_pdf, "corrigendum")
+    return save_tender_mutation(
+        None, payload, tender_document, corrigendum_documents
+    )
 
 
 @app.put("/api/tenders/{tender_id}")
@@ -1887,17 +2022,17 @@ async def update_tender(
     tender_id: str,
     data: str = Form(...),
     tender_pdf: UploadFile | None = File(None, alias="tenderPdf"),
-    corrigendum_pdf: UploadFile | None = File(None, alias="corrigendumPdf"),
+    corrigenda_pdf: list[UploadFile] | None = File(None, alias="corrigendaPdf"),
     _: str = Depends(require_admin),
 ) -> list[dict[str, Any]]:
     payload = parse_tender_form(data)
     tender_document = await read_tender_pdf(tender_pdf, "tender")
-    corrigendum_document = await read_tender_pdf(corrigendum_pdf, "corrigendum")
+    corrigendum_documents = await read_tender_pdfs(corrigenda_pdf, "corrigendum")
     return save_tender_mutation(
         tender_id,
         payload,
         tender_document,
-        corrigendum_document,
+        corrigendum_documents,
     )
 
 

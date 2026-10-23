@@ -1,6 +1,7 @@
 import {
   Cloud,
   Clock3,
+  GraduationCap,
   Globe,
   Mail,
   MonitorCog,
@@ -49,6 +50,11 @@ export const serviceIconMeta = {
     icon: Cloud,
     iconClassName: "text-blue-600",
     badgeClassName: "bg-blue-100 ring-1 ring-blue-200",
+  },
+  eduroam: {
+    icon: GraduationCap,
+    iconClassName: "text-violet-600",
+    badgeClassName: "bg-violet-100 ring-1 ring-violet-200",
   },
 };
 
@@ -204,8 +210,7 @@ export const services = [
         description:
           "Official CIC PDF for regular internet access authentication.",
         assetName: "internet-access-captive-portal.pdf",
-        fallbackUrl:
-          "/api/assets/r_tHLSE70p0nTiXi5I",
+        fallbackUrl: "/api/assets/r_tHLSE70p0nTiXi5I",
         kind: "Open PDF",
       },
       {
@@ -236,6 +241,31 @@ export const services = [
     contact: {
       name: "CIC Internet Access Support",
       role: "Internet access support",
+      email: "helpdesk@cc.iitkgp.ac.in",
+      phone: "",
+      note: "",
+    },
+  },
+  {
+    id: "eduroam",
+    slug: "eduroam",
+    title: "Eduroam",
+    description:
+      "Global academic Wi-Fi access for IIT Kharagpur users and visiting Eduroam participants.",
+    linkLabel: "Go to Eduroam",
+    cardLink: "/services/internet-access#eduroam",
+    iconKey: "eduroam",
+    eyebrow: "Global Academic Wi-Fi",
+    summary:
+      "Eduroam provides secure Wi-Fi roaming for participating education and research institutions.",
+    details: [],
+    instructions: [],
+    documents: [],
+    importantNotes: [],
+    highPriorityNotes: [],
+    contact: {
+      name: "CIC Internet Access Support",
+      role: "Eduroam access support",
       email: "helpdesk@cc.iitkgp.ac.in",
       phone: "",
       note: "",
@@ -390,8 +420,7 @@ export const services = [
         title: "Configuration Instruction for Windows 10 machines (pdf)",
         description: "Configuration instruction for Windows 10 machines.",
         assetName: "",
-        fallbackUrl:
-          "/api/assets/r_ja3G3PIGNadLPI6",
+        fallbackUrl: "/api/assets/r_ja3G3PIGNadLPI6",
         kind: "Open PDF",
       },
       {
@@ -405,8 +434,7 @@ export const services = [
         title: "Configuration Instruction for Windows 7 machines",
         description: "Configuration instruction for Windows 7 machines.",
         assetName: "",
-        fallbackUrl:
-          "/api/assets/r_xhvawutH9aAJtDj0",
+        fallbackUrl: "/api/assets/r_xhvawutH9aAJtDj0",
         kind: "Open PDF",
       },
       {
@@ -1499,8 +1527,8 @@ export const services = [
             text: "Click here to request for a VM",
             references: [
               {
-                label: "Open Meghamala VM request form",
-                url: "/services/meghamala/request",
+                label: "Raise a ticket for a Meghamala VM",
+                url: "#raise-ticket",
                 type: "link",
               },
             ],
@@ -1513,7 +1541,7 @@ export const services = [
         title: "Requesting Meghamala Access",
         items: [
           "Review the available VM configuration and operating system options.",
-          "Submit a VM request through the Meghamala request workflow.",
+          "Raise a CIC Helpdesk ticket to submit the VM request.",
           "Use the allocated VM and storage for the approved research or academic workload.",
         ],
       },
@@ -1524,13 +1552,6 @@ export const services = [
         description:
           "Primary Meghamala page describing cloud compute and storage services.",
         fallbackUrl: "http://www.cic.iitkgp.ac.in/meghamala/services.html",
-        kind: "Open page",
-      },
-      {
-        title: "Request a Meghamala VM",
-        description:
-          "Request workflow for provisioning a Meghamala virtual machine.",
-        fallbackUrl: "/services/meghamala/request",
         kind: "Open page",
       },
     ],
