@@ -5,6 +5,7 @@ import { useAdminAuth } from "../context/AdminAuthContext";
 import { apiRequest } from "../lib/api";
 import HelpdeskNetworkNotice from "./HelpdeskNetworkNotice";
 import IpAddressModal from "./IpAddressModal";
+import ThemeToggle from "./ThemeToggle";
 
 const primaryLinks = [
   {
@@ -189,6 +190,8 @@ function TopBar() {
             Ananta
           </a>
         ) : null}
+
+        <ThemeToggle />
 
         <div ref={dropdownRef} className="relative">
           <button

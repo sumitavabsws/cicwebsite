@@ -72,10 +72,16 @@ function Header() {
             onClick={() => setIsMobileMenuOpen((open) => !open)}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-site-navigation"
-            aria-label={isMobileMenuOpen ? "Close navigation" : "Open navigation"}
+            aria-label={
+              isMobileMenuOpen ? "Close navigation" : "Open navigation"
+            }
             className="ml-auto inline-flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-slate-200 text-blue-900 transition hover:border-cicBlue hover:bg-blue-50 xl:hidden"
           >
-            {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {isMobileMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </button>
 
           <div className="ml-auto hidden xl:block">

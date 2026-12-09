@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import MainLayout from "./components/MainLayout";
 import AdminAccessGate from "./components/AdminAccessGate";
+import PacketRunnerEasterEgg from "./components/easter-egg/PacketRunnerEasterEgg";
 import Home from "./pages/Home";
 import Infrastructure from "./pages/Infrastructure";
 import Services from "./pages/Services";
@@ -17,7 +18,6 @@ import DynamicService from "./pages/services/DynamicService";
 import InternetAccess from "./pages/services/InternetAccess";
 import Labs from "./pages/services/Labs";
 import MailAccess from "./pages/services/MailAccess";
-import MeghamalaRequest from "./pages/services/MeghamalaRequest";
 import Ntp from "./pages/services/Ntp";
 import SoftwareSupport from "./pages/services/SoftwareSupport";
 import Vpn from "./pages/services/Vpn";
@@ -51,10 +51,6 @@ function App() {
           />
           <Route path="/services/vpn" element={<Vpn />} />
           <Route path="/services/ntp" element={<Ntp />} />
-          <Route
-            path="/services/meghamala/request"
-            element={<MeghamalaRequest />}
-          />
           <Route path="/services/:slug" element={<DynamicService />} />
           <Route path="/team" element={<Team />} />
           <Route path="/cyber-security" element={<CyberSecurity />} />
@@ -82,6 +78,7 @@ function App() {
           />
         </Route>
       </Routes>
+      <PacketRunnerEasterEgg />
     </BrowserRouter>
   );
 }

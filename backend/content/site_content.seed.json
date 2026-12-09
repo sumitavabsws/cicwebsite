@@ -200,6 +200,29 @@
       }
     },
     {
+      "id": "eduroam",
+      "slug": "eduroam",
+      "title": "Eduroam",
+      "description": "Global academic Wi-Fi access for IIT Kharagpur users and visiting Eduroam participants.",
+      "linkLabel": "Go to Eduroam",
+      "cardLink": "/services/internet-access#eduroam",
+      "iconKey": "eduroam",
+      "eyebrow": "Global Academic Wi-Fi",
+      "summary": "Eduroam provides secure Wi-Fi roaming for participating education and research institutions.",
+      "details": [],
+      "instructions": [],
+      "documents": [],
+      "importantNotes": [],
+      "highPriorityNotes": [],
+      "contact": {
+        "name": "CIC Internet Access Support",
+        "role": "Eduroam access support",
+        "email": "helpdesk@cc.iitkgp.ac.in",
+        "phone": "",
+        "note": ""
+      }
+    },
+    {
       "id": "wifi-authentication",
       "slug": "wifi-authentication",
       "title": "Wi-Fi Authentication",
@@ -1429,8 +1452,8 @@
               "text": "Click here to request for a VM",
               "references": [
                 {
-                  "label": "Open Meghamala VM request form",
-                  "url": "/services/meghamala/request",
+                  "label": "Raise a ticket for a Meghamala VM",
+                  "url": "#raise-ticket",
                   "type": "link"
                 }
               ]
@@ -1443,7 +1466,7 @@
           "title": "Requesting Meghamala Access",
           "items": [
             "Review the available VM configuration and operating system options.",
-            "Submit a VM request through the Meghamala request workflow.",
+            "Raise a CIC Helpdesk ticket to submit the VM request.",
             "Use the allocated VM and storage for the approved research or academic workload."
           ]
         }
@@ -1453,12 +1476,6 @@
           "title": "Official Meghamala Services Page",
           "description": "Primary Meghamala page describing cloud compute and storage services.",
           "fallbackUrl": "http://www.cic.iitkgp.ac.in/meghamala/services.html",
-          "kind": "Open page"
-        },
-        {
-          "title": "Request a Meghamala VM",
-          "description": "Request workflow for provisioning a Meghamala virtual machine.",
-          "fallbackUrl": "/services/meghamala/request",
           "kind": "Open page"
         }
       ],

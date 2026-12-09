@@ -49,7 +49,7 @@ function ServicesGrid({ compact = false, dense = false }) {
             className="h-full"
           >
             <Link
-              to={`/services/${service.slug}`}
+              to={service.cardLink || `/services/${service.slug}`}
               className={`flex h-full ${cardMinHeight} flex-col rounded-lg border border-gray-200 bg-white ${cardPadding} shadow-sm transition hover:border-cicBlue hover:shadow-lg`}
             >
               {Icon ? (

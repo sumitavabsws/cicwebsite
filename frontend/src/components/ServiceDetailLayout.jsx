@@ -363,6 +363,10 @@ function MoreDetailsButton({ item, onOpenModal }) {
 function SoftwareTreeButton({ item, depth, isExpanded, onClick }) {
   const documentCount = countDocumentLeaves(item);
   const countLabel = `${documentCount} ${documentCount === 1 ? "guide" : "guides"}`;
+  const visiblePlatform =
+    item.platform?.trim().toLocaleLowerCase() === "general"
+      ? ""
+      : item.platform;
 
   if (depth === 0) {
     return (
@@ -433,16 +437,16 @@ function SoftwareTreeButton({ item, depth, isExpanded, onClick }) {
         )}
         <span className="min-w-0">
           <span className="block truncate font-semibold">{item.text}</span>
-          {item.version || item.platform ? (
+          {item.version || visiblePlatform ? (
             <span className="mt-1 flex flex-wrap gap-1.5">
               {item.version ? (
                 <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-cicBlue">
                   {item.version}
                 </span>
               ) : null}
-              {item.platform ? (
+              {visiblePlatform ? (
                 <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-600">
-                  {item.platform}
+                  {visiblePlatform}
                 </span>
               ) : null}
             </span>
@@ -574,7 +578,7 @@ function NestedSectionItems({
   expandedPath = [],
   onToggleNode,
 }) {
-  if (!items?.length || depth > 2) {
+  if (!items?.length) {
     return null;
   }
 
@@ -583,9 +587,8 @@ function NestedSectionItems({
   );
   const isTree = treeMode || containsBranches;
   const ListTag = ordered ? "ol" : "ul";
-  const listClassName = hideMarkers || isTree
-    ? "list-none pl-0"
-    : getListClassName(ordered, depth);
+  const listClassName =
+    hideMarkers || isTree ? "list-none pl-0" : getListClassName(ordered, depth);
 
   return (
     <ListTag
@@ -610,14 +613,8 @@ function NestedSectionItems({
           <li
             key={`${normalizedItem.text}-${index}-${depth}`}
             className={`leading-7 ${
-              isTree && depth > 0 && !collapsible
-                ? "relative pl-6 before:absolute before:left-0 before:top-0 before:h-5 before:w-4 before:rounded-bl-sm before:border-b-2 before:border-l-2 before:border-cicBlue/35 after:absolute after:left-0 after:top-5 after:-bottom-4 after:border-l-2 after:border-cicBlue/35 last:after:hidden"
-                : isTree && depth > 0 && collapsible
-                  ? `relative before:absolute before:-left-5 before:top-5 before:w-5 before:border-b-2 ${
-                      depth === 1
-                        ? "before:border-cicBlue/30"
-                        : "before:border-slate-200"
-                    }`
+              isTree && depth > 0
+                ? `service-tree-child ${collapsible ? "service-tree-child-collapsible" : ""}`
                 : ""
             }`}
           >
@@ -631,10 +628,12 @@ function NestedSectionItems({
                     onClick={() => onToggleNode?.(nodeKey, depth)}
                   />
                 </div>
-                <MoreDetailsButton
-                  item={normalizedItem}
-                  onOpenModal={onOpenModal}
-                />
+                {depth > 0 ? (
+                  <MoreDetailsButton
+                    item={normalizedItem}
+                    onOpenModal={onOpenModal}
+                  />
+                ) : null}
               </div>
             ) : normalizedItem.text &&
               (normalizedItem.moreText || normalizedItem.moreItems.length) ? (
@@ -649,11 +648,16 @@ function NestedSectionItems({
                 item={normalizedItem}
                 reference={primaryReference}
               />
-            ) : normalizedItem.text && primaryReference?.href && primaryReference.inline ? (
+            ) : normalizedItem.text &&
+              primaryReference?.href &&
+              primaryReference.inline ? (
               <p>
                 {normalizedItem.text}{" "}
                 <a
-                  href={getReferenceOpenHref(primaryReference, normalizedItem.text)}
+                  href={getReferenceOpenHref(
+                    primaryReference,
+                    normalizedItem.text,
+                  )}
                   target="_blank"
                   rel="noreferrer"
                   className="font-semibold text-cicBlue underline decoration-cicBlue/40 underline-offset-4 transition hover:text-blue-900"
@@ -704,13 +708,7 @@ function NestedSectionItems({
 
             {shouldShowChildren ? (
               <div
-                className={
-                  collapsible
-                    ? `relative mt-3 ml-5 border-l-2 pl-5 ${
-                        depth === 0 ? "border-cicBlue/30" : "border-slate-200"
-                      }`
-                    : "relative mt-4"
-                }
+                className={collapsible ? "relative mt-3 ml-5" : "relative mt-4"}
               >
                 <NestedSectionItems
                   items={normalizedItem.children}
@@ -794,7 +792,7 @@ function SectionTables({ tables }) {
   );
 }
 
-function MeghamalaServicesOffered({ items }) {
+function MeghamalaServicesOffered({ items, helpdeskAccess, onHelpdeskClick }) {
   const normalizedItems = (items ?? []).map(normalizeSectionItem);
   const serviceItems = normalizedItems.filter((item) => item.children.length);
   const actionItems = normalizedItems.filter((item) => item.references.length);
@@ -845,9 +843,10 @@ function MeghamalaServicesOffered({ items }) {
         return (
           <a
             key={item.text}
-            href={getReferenceOpenHref(reference, item.text)}
+            href={helpdeskAccess?.ticketUrl ?? "#"}
             target="_blank"
             rel="noreferrer"
+            onClick={onHelpdeskClick}
             className="group flex items-center justify-between gap-4 rounded-2xl border border-cicBlue/20 bg-white px-5 py-4 shadow-sm transition hover:border-cicBlue/40 hover:bg-blue-50/60 hover:shadow-md"
           >
             <span>
@@ -855,10 +854,10 @@ function MeghamalaServicesOffered({ items }) {
                 {item.text}
               </span>
               <span className="mt-1 block text-sm text-slate-500">
-                Opens the Meghamala VM request workflow
+                Opens CIC Helpdesk to raise a ticket
               </span>
             </span>
-            <ExternalLink className="h-5 w-5 flex-none text-cicBlue" />
+            <TicketCheck className="h-5 w-5 flex-none text-cicBlue" />
           </a>
         );
       })}
@@ -919,6 +918,8 @@ function SectionBlock({
   expandedPath = [],
   onToggleNode,
   variant = "default",
+  helpdeskAccess,
+  onHelpdeskClick,
 }) {
   if (
     !section?.items?.length &&
@@ -933,7 +934,11 @@ function SectionBlock({
       <h3 className="mb-3 text-lg font-semibold text-slate-900">{title}</h3>
       {/* <PriorityNotes notes={section.highPriorityNotes} compact /> */}
       {variant === "meghamala-services" ? (
-        <MeghamalaServicesOffered items={section.items} />
+        <MeghamalaServicesOffered
+          items={section.items}
+          helpdeskAccess={helpdeskAccess}
+          onHelpdeskClick={onHelpdeskClick}
+        />
       ) : (
         <NestedSectionItems
           items={section.items}
@@ -1053,17 +1058,19 @@ function EduroamSection({ helpdeskAccess, onHelpdeskClick }) {
               <p>
                 Your Eduroam login ID is your ERP user ID followed by
                 <strong className="font-semibold text-slate-900">
-                  {" "}@iitkgp.ac.in
+                  {" "}
+                  @iitkgp.ac.in
                 </strong>
                 , and the password is the same Wi-Fi password that you set in
                 ERP. For example, ERP user ID 12345 becomes
                 <strong className="font-semibold text-slate-900">
-                  {" "}12345@iitkgp.ac.in
+                  {" "}
+                  12345@iitkgp.ac.in
                 </strong>
                 . Access permissions are governed by the security policy of the
                 institution you are visiting. This facility is available to
-                faculty, staff, and students who have set up Wi-Fi authentication
-                through ERP.
+                faculty, staff, and students who have set up Wi-Fi
+                authentication through ERP.
               </p>
               <p>
                 For most mobile devices, the first-time configuration is the
@@ -1140,7 +1147,7 @@ function ServiceDetailLayout({ service }) {
   const [isHelpdeskNoticeOpen, setIsHelpdeskNoticeOpen] = useState(false);
 
   useEffect(() => {
-    if (service?.slug !== "internet-access") {
+    if (!["internet-access", "meghamala"].includes(service?.slug)) {
       return undefined;
     }
 
@@ -1157,6 +1164,29 @@ function ServiceDetailLayout({ service }) {
     return () => {
       isMounted = false;
     };
+  }, [service?.slug]);
+
+  useEffect(() => {
+    if (
+      service?.slug !== "internet-access" ||
+      window.location.hash !== "#eduroam"
+    ) {
+      return undefined;
+    }
+
+    const frameId = window.requestAnimationFrame(() => {
+      const section = document.getElementById("eduroam");
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      section?.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "start",
+      });
+    });
+
+    return () => window.cancelAnimationFrame(frameId);
   }, [service?.slug]);
 
   const handleHelpdeskClick = (event) => {
@@ -1328,6 +1358,8 @@ function ServiceDetailLayout({ service }) {
                           ? "meghamala-services"
                           : "default"
                       }
+                      helpdeskAccess={helpdeskAccess}
+                      onHelpdeskClick={handleHelpdeskClick}
                     />
                   );
                 })}

@@ -575,7 +575,7 @@ class ResourceRegistryTests(unittest.TestCase):
 
 
 class TenderDocumentTransactionTests(unittest.TestCase):
-    def tender_payload(self, remove_corrigendum: bool = False) -> dict:
+    def tender_payload(self, new_corrigenda: bool = True) -> dict:
         return {
             "title": "Updated Tender",
             "refNo": "CIC/TEST/1",
@@ -584,8 +584,10 @@ class TenderDocumentTransactionTests(unittest.TestCase):
             "bidOpeningDate": "2 Sep 2026 11:00 AM",
             "corrigendumDetails": "Revised technical schedule",
             "pdfLabel": "View Tender PDF",
-            "corrigendumLabel": "View Corrigendum",
-            "removeCorrigendum": remove_corrigendum,
+            "corrigenda": [],
+            "newCorrigenda": (
+                [{"label": "View Corrigendum 1"}] if new_corrigenda else []
+            ),
         }
 
     def test_replacement_keeps_tender_public_url_and_updates_content(self) -> None:
@@ -635,13 +637,15 @@ class TenderDocumentTransactionTests(unittest.TestCase):
                     "tender-1",
                     self.tender_payload(),
                     (b"%PDF-new tender", "updated-tender.pdf"),
-                    (b"%PDF-corrigendum", "corrigendum.pdf"),
+                    [(b"%PDF-corrigendum", "corrigendum.pdf")],
                 )
 
                 self.assertTrue(old_path.exists())
                 self.assertEqual(old_path.read_bytes(), b"%PDF-new tender")
                 self.assertEqual(saved[0]["pdfUrl"], main.public_url(old_resource))
-                self.assertTrue(saved[0]["corrigendumUrl"].startswith("/api/assets/"))
+                self.assertTrue(
+                    saved[0]["corrigenda"][0]["url"].startswith("/api/assets/")
+                )
                 self.assertEqual(len(list(tenders_dir.glob("*.pdf"))), 2)
                 records = resource_registry.read_registry()["resources"]
                 self.assertEqual(len(records), 2)
@@ -700,15 +704,114 @@ class TenderDocumentTransactionTests(unittest.TestCase):
                     "tender-1",
                     self.tender_payload(),
                     None,
-                    (b"%PDF-new corrigendum", "corrigendum.pdf"),
+                    [(b"%PDF-new corrigendum", "corrigendum.pdf")],
                 )
 
                 self.assertTrue(tender_path.exists())
                 self.assertEqual(tender_path.read_bytes(), original_content)
                 self.assertEqual(saved[0]["pdfUrl"], tender_url)
                 self.assertEqual(saved[0]["pdfFileName"], "Existing Tender.pdf")
-                self.assertTrue(saved[0]["corrigendumUrl"].startswith("/api/assets/"))
+                self.assertTrue(
+                    saved[0]["corrigenda"][0]["url"].startswith("/api/assets/")
+                )
                 self.assertEqual(len(list(tenders_dir.glob("*.pdf"))), 2)
+
+    def test_multiple_corrigenda_are_appended_and_removed_individually(self) -> None:
+        with TemporaryDirectory() as directory:
+            content_dir = Path(directory)
+            resources_dir = content_dir / "resources"
+            tenders_dir = resources_dir / "tenders"
+            images_dir = content_dir / "images"
+            videos_dir = content_dir / "videos"
+            tenders_dir.mkdir(parents=True)
+            images_dir.mkdir()
+            videos_dir.mkdir()
+            tenders_file = content_dir / "tenders.json"
+            registry_file = content_dir / "resource_registry.json"
+            roots = {
+                "resources": resources_dir,
+                "media": images_dir,
+                "videos": videos_dir,
+            }
+
+            with (
+                patch.object(main, "TENDERS_DIR", tenders_dir),
+                patch.object(main, "TENDERS_FILE", tenders_file),
+                patch.object(resource_registry, "RESOURCE_ROOTS", roots),
+                patch.object(resource_registry, "REGISTRY_FILE", registry_file),
+            ):
+                tender_path = tenders_dir / "existing-tender.pdf"
+                first_corrigendum_path = tenders_dir / "first-corrigendum.pdf"
+                tender_path.write_bytes(b"%PDF-existing tender")
+                first_corrigendum_path.write_bytes(b"%PDF-first corrigendum")
+                tender_resource = main.register_file("resources", tender_path)
+                first_resource = main.register_file(
+                    "resources", first_corrigendum_path
+                )
+                tenders_file.write_text(
+                    json.dumps(
+                        [
+                            {
+                                "id": "tender-1",
+                                "title": "Existing Tender",
+                                "pdfUrl": main.public_url(tender_resource),
+                                "pdfFileName": "Existing Tender.pdf",
+                                "corrigenda": [
+                                    {
+                                        "id": "corrigendum-1",
+                                        "url": main.public_url(first_resource),
+                                        "fileName": "First Corrigendum.pdf",
+                                        "label": "View Corrigendum 1",
+                                    }
+                                ],
+                            }
+                        ]
+                    ),
+                    encoding="utf-8",
+                )
+
+                append_payload = self.tender_payload()
+                append_payload["corrigenda"] = [
+                    {"id": "corrigendum-1", "label": "Revised Corrigendum 1"}
+                ]
+                append_payload["newCorrigenda"] = [
+                    {"label": "View Corrigendum 2"}
+                ]
+                saved = main.save_tender_mutation(
+                    "tender-1",
+                    append_payload,
+                    None,
+                    [(b"%PDF-second corrigendum", "Second Corrigendum.pdf")],
+                )
+
+                self.assertEqual(len(saved[0]["corrigenda"]), 2)
+                self.assertEqual(
+                    saved[0]["corrigenda"][0]["url"], main.public_url(first_resource)
+                )
+                self.assertEqual(
+                    saved[0]["corrigenda"][0]["label"], "Revised Corrigendum 1"
+                )
+                second_corrigendum = saved[0]["corrigenda"][1]
+                self.assertEqual(second_corrigendum["label"], "View Corrigendum 2")
+                self.assertEqual(len(list(tenders_dir.glob("*.pdf"))), 3)
+
+                remove_payload = self.tender_payload(new_corrigenda=False)
+                remove_payload["corrigenda"] = [
+                    {
+                        "id": second_corrigendum["id"],
+                        "label": second_corrigendum["label"],
+                    }
+                ]
+                saved = main.save_tender_mutation(
+                    "tender-1", remove_payload, None, []
+                )
+
+                self.assertEqual(saved[0]["corrigenda"], [second_corrigendum])
+                self.assertFalse(first_corrigendum_path.exists())
+                self.assertEqual(len(list(tenders_dir.glob("*.pdf"))), 2)
+                self.assertEqual(
+                    len(resource_registry.read_registry()["resources"]), 2
+                )
 
     def test_failed_save_preserves_old_pdf_and_removes_staged_replacement(self) -> None:
         with TemporaryDirectory() as directory:
@@ -753,9 +856,9 @@ class TenderDocumentTransactionTests(unittest.TestCase):
                     with self.assertRaises(OSError):
                         main.save_tender_mutation(
                             "tender-1",
-                            self.tender_payload(),
+                            self.tender_payload(new_corrigenda=False),
                             (b"%PDF-new tender", "updated-tender.pdf"),
-                            None,
+                            [],
                         )
 
                 self.assertTrue(old_path.exists())

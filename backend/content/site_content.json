@@ -1,6 +1,54 @@
 {
   "notices": [
     {
+      "id": "notice-1792133142377-2smtl3",
+      "title": "Notification of the Institute IT Security Policy",
+      "date": "16-10-2026",
+      "description": "Dear Campus Users,\n\nWarm Sharodiya greetings to all of you and your families! May the festive season bring joy, peace and prosperity to everyone.\n\nOn this occasion, I am pleased to inform you that the Institute IT Security Policy has been approved by the competent authority of the Institute. The policy lays down the guidelines and responsibilities for the secure and appropriate use of the Institute\u2019s IT resources, including the campus network, email, computing facilities, applications and data.\n\nThe policy applies to all users of the Institute\u2019s IT resources, including students, faculty members, staff, project personnel and visitors. All users are requested to read the policy carefully and follow its provisions. The full policy document is available here:\n\nhttps://cic.iitkgp.ac.in/document?url=%2Fapi%2Fassets%2Fr_bsweey0mFIn267NH&title=Institute+IT+Security+Policy\n\nDuring the festive season, we often see a rise in phishing emails, fake offers and fraudulent messages. Please be careful before clicking on links or sharing your credentials, and report any suspicious email or activity to CIC.\n\nFor any queries or clarifications regarding the policy, please write to the CISO at **ciso@iitkgp.ac.in**. \n\nWishing you all a very happy and safe Durga Puja.\n\n**Shubho Sharodiya!**\n\nWith warm regards,\n--\nSandip Chakraborty,\nChief Information Security Officer (CISO), and \nHead, Computer and Informatics Center (CIC),\nProfessor, Department of Computer Science and Engineering, \nIndian Institute of Technology Kharagpur,\nKharagpur 721302 India,",
+      "reference": {
+        "type": "pdf",
+        "url": "",
+        "label": "Open reference"
+      },
+      "attachment": {
+        "type": "pdf",
+        "url": "",
+        "label": "View attached PDF"
+      }
+    },
+    {
+      "id": "notice-1791965462436-kyj007",
+      "title": "NEW SOFTWARE AVAILABLE",
+      "date": "14-10-2026",
+      "description": "Mathematica is now available for use through a network license. Users may configure the license server using the IP address **10.3.100.62**. The detailed installation guide will be uploaded shortly.",
+      "reference": {
+        "type": "pdf",
+        "url": "",
+        "label": "Open reference"
+      },
+      "attachment": {
+        "type": "pdf",
+        "url": "",
+        "label": "View attached PDF"
+      }
+    },
+    {
+      "id": "notice-1790084640033-u3l550",
+      "title": "Important Security Advisory: Phishing email claiming your Zimbra account will expire",
+      "date": "22-09-2026",
+      "description": "Dear All,\n\nA phishing email is circulating that claims your @iitkgp.ac.in account credentials will expire in 48 hours and asks you to confirm or update your username and password through a link. Please do not click the link and do not enter your password anywhere it leads.\n\nThe message in circulation looks like this:\n\n    From: iitkgp\n    Subject: Re: Zimbra update information\n    To: undisclosed-recipients\n\n    Zimbra Notification\n    Dear user!\n    This is an important reminder that your \" @iitkgp.ac.in \" account login\n    credentials expire in 48 hours. Please visit the company's official portal\n    to update your username and password or confirm your current credentials.\n    Update your credentials here\n    Best wishes, Zimbra Support Desk\n\nThe sender name, subject line and wording may vary between copies.\n\n\n1. The Computer and Informatics Centre will never ask you to confirm or re-enter your password through an emailed link. No genuine notice from us will ever do this.\n2. It is addressed to \"undisclosed-recipients\", which means it was blind-copied to a large list. A real notice about your individual account would be addressed to you.\n3. It says \"Dear user\" and quotes only the domain, not your actual email address. The sender does not know who you are.\n4. It refers to \"the company's official portal\". IIT Kharagpur is not a company, and this wording is copied from a generic template used against many organisations.\n5. Account credentials do not expire in 48 hours. The deadline exists only to make you act before you think.\n6. The subject begins with \"Re:\" although you never wrote to them. This is a common trick to make a message look like part of an existing conversation.\n7. The link text says one thing while the address behind it points somewhere else. Hovering over a link, without clicking, shows the real destination in most mail clients.\n\nWhat you should do\n\n- Do not click the link, and do not enter your Institute password on any page it opens, even if the page looks exactly like our webmail login.\n- Do not reply, and do not forward the message to colleagues as a warning. Forwarding spreads the link further.\n- Delete the email ASAP\n\nIf you have already entered your password\n\nAct now rather than waiting to see whether anything happens. A stolen Institute account is used within hours to send further phishing from a trusted address, to read past correspondence, and to reset passwords on other services linked to that mailbox.\n\n1. Change your Institute password immediately, from a device you trust.\n2. If you use the same password anywhere else, change it there too.\n3. Inform us at helpdesk@cc.iitkgp.ac.in so we can check the account for unauthorised access and for mail rules the attacker may have added.\n4. Check your mailbox settings for forwarding rules or filters you did not create.\n\nA general point\n\nTreat any message that combines a deadline with a request for your password as hostile, whatever logo it carries. When you need to sign in to Institute webmail, type the address yourself or use your own bookmark rather than following a link from an email.\n\nWhen in doubt, ask us before you click. We would much rather answer ten unnecessary queries than recover one compromised account.\n\nRegards,\nSandip Chakraborty,\nChief Information Security Officer (CISO), and \nHead, Computer and Informatics Center (CIC),\nProfessor, Department of Computer Science and Engineering, \nIndian Institute of Technology Kharagpur,\nKharagpur 721302 India,",
+      "reference": {
+        "type": "pdf",
+        "url": "",
+        "label": "Open reference"
+      },
+      "attachment": {
+        "type": "pdf",
+        "url": "",
+        "label": "View attached PDF"
+      }
+    },
+    {
       "id": "notice-1789363165139-cvnygs",
       "title": "NEW SOFTWARE AVAILABLE",
       "date": "11-09-2026",
@@ -23,7 +71,7 @@
       "description": "Cybersecurity is not solely a technological concern or the responsibility of IT administrators; each one of us has an important role to play in keeping the Institute\u2019s digital environment secure. A single compromised password, an inadvertent response to a phishing email, or an unsafe device can potentially expose not only an individual account but also other users and institutional resources.\n\nOn this occasion, we are circulating the attached Cybersecurity Awareness Circular along with the Cybercrime Prevention Handbook, circulated by the Indian Cyber Crime Coordination Centre, Ministry of Home Affairs (MHA). The material highlights essential do's and don\u2019ts for protecting ourselves against prevalent cybercrimes.",
       "reference": {
         "type": "pdf",
-        "url": "https://cic.iitkgp.ac.in/document?url=%2Fresources%2Fpolicies%2Fcybersecurityawareness%2FDos%2520Donts%25202%2520English_Cybercrime.pdf&title=Dos+Donts+2+English_Cybercrime.pdf",
+        "url": "/api/assets/r_SnjcaJVx3wLuKp0",
         "label": "Open reference"
       },
       "attachment": {
@@ -78,6 +126,7 @@
       "title": "Internet Access",
       "description": "Guidance for wired and wireless internet access using ERP login and campus network password.",
       "linkLabel": "Explore service",
+      "cardLink": "",
       "iconKey": "globe",
       "eyebrow": "Network Services",
       "summary": "Internet access guidance for IIT Kharagpur's wired and wireless networks, including ERP network-password setup and device-specific connection steps.",
@@ -294,11 +343,35 @@
       }
     },
     {
+      "id": "eduroam",
+      "slug": "eduroam",
+      "title": "Eduroam",
+      "description": "Global academic Wi-Fi access for IIT Kharagpur users and visiting Eduroam participants.",
+      "linkLabel": "Go to Eduroam",
+      "cardLink": "/services/internet-access#eduroam",
+      "iconKey": "eduroam",
+      "eyebrow": "Global Academic Wi-Fi",
+      "summary": "Eduroam provides secure Wi-Fi roaming for participating education and research institutions.",
+      "details": [],
+      "instructions": [],
+      "documents": [],
+      "importantNotes": [],
+      "highPriorityNotes": [],
+      "contact": {
+        "name": "CIC Internet Access Support",
+        "role": "Eduroam access support",
+        "email": "helpdesk@cc.iitkgp.ac.in",
+        "phone": "",
+        "note": ""
+      }
+    },
+    {
       "id": "wifi-authentication",
       "slug": "wifi-authentication",
       "title": "Wi-Fi Authentication",
       "description": "802.1x based wireless authentication for secured SSIDs using ERP login and campus network password.",
       "linkLabel": "Explore service",
+      "cardLink": "",
       "iconKey": "wifi",
       "eyebrow": "Wireless Access",
       "summary": "Wireless network access in IIT Kharagpur uses 802.1x based authentication. Users with ERP login should connect to the secured SSIDs using their ERP user ID and campus network password.",
@@ -548,6 +621,7 @@
       "title": "Mail Access",
       "description": "Institute-managed mail services for faculty, staff, and students through Zimbra and Google mail workflows.",
       "linkLabel": "Explore service",
+      "cardLink": "",
       "iconKey": "mail",
       "eyebrow": "Messaging Services",
       "summary": "CIC centrally manages institute mail services using Zimbra for faculty, staff, and students enrolled before 2020-21, and G-Suite for students from the 2020-21 Autumn session onward.",
@@ -735,6 +809,7 @@
       "title": "Labs",
       "description": "Academic computing labs with Windows and Linux environments for classes, workshops, conferences, and institute activities.",
       "linkLabel": "Explore service",
+      "cardLink": "",
       "iconKey": "server",
       "eyebrow": "Academic Facilities",
       "summary": "CIC operates institute software labs used for regular classes, placement activities, workshops, conferences, and other approved academic programs.",
@@ -822,6 +897,7 @@
       "title": "Softwares",
       "description": "Central access to licensed software such as Matlab, Abaqus, SolidWorks, Ansys, SPSS, and Microsoft campus licenses.",
       "linkLabel": "Explore service",
+      "cardLink": "",
       "iconKey": "monitor",
       "eyebrow": "Licensed Software",
       "summary": "CIC manages a broad catalog of institute-licensed software used in teaching, research, administration, and campus operations.",
@@ -830,40 +906,26 @@
           "title": "Supported Software Families",
           "items": [
             {
-              "id": "software-item-1789049458637-z7yn0z",
-              "text": "Antivirus",
-              "status": "published",
-              "children": [
-                {
-                  "id": "software-item-1789049458637-1tvzzl",
-                  "text": "Trend Micro Apex One antivirus",
-                  "status": "published",
-                  "children": [
-                    {
-                      "id": "software-link-1789050490577-0v1e7h",
-                      "text": "Open installation guide",
-                      "status": "published",
-                      "references": [
-                        {
-                          "id": "reference-1789049458637-3zo6ms",
-                          "label": "Open installation guide",
-                          "url": "/api/assets/r_tf9fBwDcr3JHHUg1",
-                          "type": "pdf",
-                          "inline": false,
-                          "resourceKey": ""
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
               "id": "software-item-1789049458637-gd55i9",
               "text": "Abaqus",
               "status": "published",
               "moreText": "300 Perpetual License",
               "children": [
+                {
+                  "id": "software-item-1789643139608-khyjk5",
+                  "text": "Abaqus FlexNet to DSLS Configuration Guide",
+                  "status": "published",
+                  "references": [
+                    {
+                      "id": "software-reference-1789643139608-9pv7dh",
+                      "label": "Open Abaqus FlexNet to DSLS Configuration Guide",
+                      "url": "/api/assets/r_7391b872a9688360d72b0988",
+                      "type": "pdf",
+                      "inline": false,
+                      "resourceKey": "resources.softwaresupport.managed.software.70334a2c44ce4360babe0102e16c750b"
+                    }
+                  ]
+                },
                 {
                   "id": "software-item-1789049458637-84y6h7",
                   "text": "CLI Support",
@@ -975,6 +1037,28 @@
                   ]
                 },
                 {
+                  "id": "software-item-1789643226486-1oc93c",
+                  "text": "Abaqus 2026",
+                  "status": "published",
+                  "children": [
+                    {
+                      "id": "software-item-1789644564260-v2kc83",
+                      "text": "Abaqus 2026 Installation Guide",
+                      "status": "published",
+                      "references": [
+                        {
+                          "id": "software-reference-1789644564260-18nkub",
+                          "label": "Open Abaqus 2026 Installation Guide",
+                          "url": "/api/assets/r_492d25cf755dd1d95a5cd5c7",
+                          "type": "pdf",
+                          "inline": false,
+                          "resourceKey": "resources.softwaresupport.managed.software.33357f583bf54b4c9b21a9d914d8a381"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
                   "id": "software-item-1789049458637-lqq2os",
                   "text": "Linking Abaqus with a Fortran compiler",
                   "status": "published",
@@ -999,9 +1083,277 @@
               ]
             },
             {
+              "id": "software-item-1790666266896-xo7kiq",
+              "text": "Adobe",
+              "status": "published",
+              "moreText": "1000 Named Licesnses",
+              "children": [
+                {
+                  "id": "software-item-1790666345041-xiq4wf",
+                  "text": "29-09-2026 Adobe Acrobat Pro Installation Guide",
+                  "status": "published",
+                  "references": [
+                    {
+                      "id": "software-reference-1790666345041-lc8mue",
+                      "label": "Open 29-09-2026 Adobe Acrobat Pro Installation Guide",
+                      "url": "/api/assets/r_b85071066af0fa98fa8c6c2b",
+                      "type": "pdf",
+                      "inline": false,
+                      "resourceKey": "resources.softwaresupport.managed.software.9841f5870f654dd0aeb0b5aa869ec37f"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "software-item-1789049458637-xpd66i",
+              "text": "Ansys",
+              "status": "published",
+              "children": [
+                {
+                  "id": "software-item-1789049458637-zyhlmz",
+                  "text": "Ansys 18",
+                  "status": "published",
+                  "children": [
+                    {
+                      "id": "software-link-1789050490577-cm19nf",
+                      "text": "Open Ansys 18 installation guide",
+                      "status": "published",
+                      "references": [
+                        {
+                          "id": "reference-1789049458637-7mepuv",
+                          "label": "Open Ansys 18 installation guide",
+                          "url": "/api/assets/r_S1WqPzjF7kFbT8FE",
+                          "type": "pdf",
+                          "inline": false,
+                          "resourceKey": ""
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "software-item-1789049458637-g5vr3z",
+                  "text": "Ansys 23",
+                  "status": "published",
+                  "children": [
+                    {
+                      "id": "software-link-1789050490577-5y3fqo",
+                      "text": "Open Ansys 23 installation guide",
+                      "status": "published",
+                      "references": [
+                        {
+                          "id": "reference-1789049458637-j1vltz",
+                          "label": "Open Ansys 23 installation guide",
+                          "url": "/api/assets/r_8ABnA271J3hmgdyz",
+                          "type": "pdf",
+                          "inline": false,
+                          "resourceKey": ""
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "software-item-1789049458637-az1mpf",
+                  "text": "Ansys 2025",
+                  "status": "published",
+                  "children": [
+                    {
+                      "id": "software-item-1789049458637-z909k4",
+                      "text": "Electronics",
+                      "status": "published",
+                      "references": [
+                        {
+                          "id": "reference-1789049458637-h8uqwu",
+                          "label": "Open Ansys Electronics 2025 R2 installation guide",
+                          "url": "/api/assets/r_ytNOGljIIls9cP7",
+                          "type": "pdf",
+                          "inline": false,
+                          "resourceKey": ""
+                        }
+                      ]
+                    },
+                    {
+                      "id": "software-item-1789049458637-bqeqj8",
+                      "text": "Fluid Structures",
+                      "status": "published",
+                      "references": [
+                        {
+                          "id": "reference-1789049458637-sjc95g",
+                          "label": "Open Ansys Fluid Structures 2025 R2 installation guide",
+                          "url": "/api/assets/r_rEIU2RfY0waRqke",
+                          "type": "pdf",
+                          "inline": false,
+                          "resourceKey": ""
+                        }
+                      ]
+                    },
+                    {
+                      "id": "software-item-1789049458637-wdmrnb",
+                      "text": "Motorcad",
+                      "status": "published",
+                      "references": [
+                        {
+                          "id": "reference-1789049458637-oorbkn",
+                          "label": "Open Ansys MotorCAD 2025 R2 installation guide",
+                          "url": "/api/assets/r_opk0nSYMwovzSDC",
+                          "type": "pdf",
+                          "inline": false,
+                          "resourceKey": ""
+                        }
+                      ]
+                    },
+                    {
+                      "id": "software-item-1789049458637-44cd67",
+                      "text": "Lumerical",
+                      "status": "published",
+                      "references": [
+                        {
+                          "id": "reference-1789049458637-6catnf",
+                          "label": "Open Ansys Lumerical 2025 R2 installation guide",
+                          "url": "/api/assets/r_6M6TKunYS8qcic",
+                          "type": "pdf",
+                          "inline": false,
+                          "resourceKey": ""
+                        }
+                      ]
+                    },
+                    {
+                      "id": "software-item-1789049458637-qf4k1a",
+                      "text": "Scade",
+                      "status": "published",
+                      "references": [
+                        {
+                          "id": "reference-1789049458637-qs459y",
+                          "label": "Open Ansys SCADE 2025 R2 installation guide",
+                          "url": "/api/assets/r_v3u84vTLlp85WMu",
+                          "type": "pdf",
+                          "inline": false,
+                          "resourceKey": ""
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "software-item-1789049458637-z7yn0z",
+              "text": "Antivirus",
+              "status": "published",
+              "children": [
+                {
+                  "id": "software-item-1789049458637-1tvzzl",
+                  "text": "Trend Micro Apex One antivirus",
+                  "status": "published",
+                  "children": [
+                    {
+                      "id": "software-link-1789050490577-0v1e7h",
+                      "text": "Open installation guide",
+                      "status": "published",
+                      "references": [
+                        {
+                          "id": "reference-1789049458637-3zo6ms",
+                          "label": "Open installation guide",
+                          "url": "/api/assets/r_tf9fBwDcr3JHHUg1",
+                          "type": "pdf",
+                          "inline": false,
+                          "resourceKey": ""
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "software-item-1789049458637-s7y7cw",
+              "text": "CST Studio",
+              "status": "published",
+              "moreText": "25 Perpetual License",
+              "children": [
+                {
+                  "id": "software-item-1789049458637-2ysrua",
+                  "text": "Ubuntu",
+                  "status": "published",
+                  "children": [
+                    {
+                      "id": "software-link-1789050490577-xtamv6",
+                      "text": "Open CST Studio Ubuntu installation guide",
+                      "status": "published",
+                      "references": [
+                        {
+                          "id": "reference-1789049458637-tika75",
+                          "label": "Open CST Studio Ubuntu installation guide",
+                          "url": "/api/assets/r_kP6uHm5bLl05hpNL",
+                          "type": "pdf",
+                          "inline": false,
+                          "resourceKey": ""
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "software-item-1789049458637-upg6zy",
+                  "text": "Windows",
+                  "status": "published",
+                  "children": [
+                    {
+                      "id": "software-link-1789050490577-qejnom",
+                      "text": "Open CST Studio Windows installation guide",
+                      "status": "published",
+                      "references": [
+                        {
+                          "id": "reference-1789049458637-zwfhvq",
+                          "label": "Open CST Studio Windows installation guide",
+                          "url": "/api/assets/r_tK6bQmLamuohspC8",
+                          "type": "pdf",
+                          "inline": false,
+                          "resourceKey": ""
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "software-item-1789049458637-hl5vtf",
+              "text": "IBM SPSS",
+              "status": "published",
+              "moreText": "IBM SPSS - 30 Perpetual License and IBM AMOSS - 15 Perpetual License",
+              "children": [
+                {
+                  "id": "software-item-1789049458637-zh9z52",
+                  "text": "IBM SPSS 29",
+                  "status": "published",
+                  "children": [
+                    {
+                      "id": "software-link-1789050490577-3012g4",
+                      "text": "Open IBM SPSS 29 installation guide",
+                      "status": "published",
+                      "references": [
+                        {
+                          "id": "reference-1789049458637-ygaw8g",
+                          "label": "Open IBM SPSS 29 installation guide",
+                          "url": "/api/assets/r_q5CnhjZPOLHtcYRW",
+                          "type": "pdf",
+                          "inline": false,
+                          "resourceKey": ""
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "id": "software-item-1789049458637-d2rbgu",
               "text": "Matlab",
               "status": "published",
+              "moreText": "Campus Licenses",
               "children": [
                 {
                   "id": "software-item-1789049458637-bqab9v",
@@ -1262,293 +1614,6 @@
               ]
             },
             {
-              "id": "software-item-1789049458637-cwvblb",
-              "text": "SolidWorks",
-              "status": "published",
-              "children": [
-                {
-                  "id": "software-item-1789049458637-whka7s",
-                  "text": "SolidWorks 2015 SP02",
-                  "status": "published",
-                  "children": [
-                    {
-                      "id": "software-link-1789050490577-7nck4r",
-                      "text": "Open SolidWorks 2015 SP02 installation guide",
-                      "status": "published",
-                      "references": [
-                        {
-                          "id": "reference-1789049458637-ge6lrt",
-                          "label": "Open SolidWorks 2015 SP02 installation guide",
-                          "url": "/api/assets/r_GiJ01x2IQmFqld1v",
-                          "type": "pdf",
-                          "inline": false,
-                          "resourceKey": ""
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "id": "software-item-1789049458637-goo08t",
-                  "text": "SolidWorks 2020 SP04",
-                  "status": "published",
-                  "children": [
-                    {
-                      "id": "software-link-1789050490577-tseqge",
-                      "text": "Open SolidWorks 2020 SP04 installation guide",
-                      "status": "published",
-                      "references": [
-                        {
-                          "id": "reference-1789049458637-n9xh9b",
-                          "label": "Open SolidWorks 2020 SP04 installation guide",
-                          "url": "/api/assets/r_VqSUXd3FSpaVIYT",
-                          "type": "pdf",
-                          "inline": false,
-                          "resourceKey": ""
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "id": "software-item-1789049458637-cfx40v",
-                  "text": "SolidWorks 2022 SP02",
-                  "status": "published",
-                  "children": [
-                    {
-                      "id": "software-link-1789050490577-ulht8m",
-                      "text": "Open SolidWorks 2022 SP02 installation guide",
-                      "status": "published",
-                      "references": [
-                        {
-                          "id": "reference-1789049458637-lerts1",
-                          "label": "Open SolidWorks 2022 SP02 installation guide",
-                          "url": "/api/assets/r_lYGDIanOEtDy0Tmu",
-                          "type": "pdf",
-                          "inline": false,
-                          "resourceKey": ""
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "software-item-1789049458637-xpd66i",
-              "text": "Ansys",
-              "status": "published",
-              "children": [
-                {
-                  "id": "software-item-1789049458637-zyhlmz",
-                  "text": "Ansys 18",
-                  "status": "published",
-                  "children": [
-                    {
-                      "id": "software-link-1789050490577-cm19nf",
-                      "text": "Open Ansys 18 installation guide",
-                      "status": "published",
-                      "references": [
-                        {
-                          "id": "reference-1789049458637-7mepuv",
-                          "label": "Open Ansys 18 installation guide",
-                          "url": "/api/assets/r_S1WqPzjF7kFbT8FE",
-                          "type": "pdf",
-                          "inline": false,
-                          "resourceKey": ""
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "id": "software-item-1789049458637-g5vr3z",
-                  "text": "Ansys 23",
-                  "status": "published",
-                  "children": [
-                    {
-                      "id": "software-link-1789050490577-5y3fqo",
-                      "text": "Open Ansys 23 installation guide",
-                      "status": "published",
-                      "references": [
-                        {
-                          "id": "reference-1789049458637-j1vltz",
-                          "label": "Open Ansys 23 installation guide",
-                          "url": "/api/assets/r_8ABnA271J3hmgdyz",
-                          "type": "pdf",
-                          "inline": false,
-                          "resourceKey": ""
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "id": "software-item-1789049458637-az1mpf",
-                  "text": "Ansys 2025",
-                  "status": "published",
-                  "children": [
-                    {
-                      "id": "software-item-1789049458637-z909k4",
-                      "text": "Electronics",
-                      "status": "published",
-                      "references": [
-                        {
-                          "id": "reference-1789049458637-h8uqwu",
-                          "label": "Open Ansys Electronics 2025 R2 installation guide",
-                          "url": "/api/assets/r_ytNOGljIIls9cP7",
-                          "type": "pdf",
-                          "inline": false,
-                          "resourceKey": ""
-                        }
-                      ]
-                    },
-                    {
-                      "id": "software-item-1789049458637-bqeqj8",
-                      "text": "Fluid Structures",
-                      "status": "published",
-                      "references": [
-                        {
-                          "id": "reference-1789049458637-sjc95g",
-                          "label": "Open Ansys Fluid Structures 2025 R2 installation guide",
-                          "url": "/api/assets/r_rEIU2RfY0waRqke",
-                          "type": "pdf",
-                          "inline": false,
-                          "resourceKey": ""
-                        }
-                      ]
-                    },
-                    {
-                      "id": "software-item-1789049458637-wdmrnb",
-                      "text": "Motorcad",
-                      "status": "published",
-                      "references": [
-                        {
-                          "id": "reference-1789049458637-oorbkn",
-                          "label": "Open Ansys MotorCAD 2025 R2 installation guide",
-                          "url": "/api/assets/r_opk0nSYMwovzSDC",
-                          "type": "pdf",
-                          "inline": false,
-                          "resourceKey": ""
-                        }
-                      ]
-                    },
-                    {
-                      "id": "software-item-1789049458637-44cd67",
-                      "text": "Lumerical",
-                      "status": "published",
-                      "references": [
-                        {
-                          "id": "reference-1789049458637-6catnf",
-                          "label": "Open Ansys Lumerical 2025 R2 installation guide",
-                          "url": "/api/assets/r_6M6TKunYS8qcic",
-                          "type": "pdf",
-                          "inline": false,
-                          "resourceKey": ""
-                        }
-                      ]
-                    },
-                    {
-                      "id": "software-item-1789049458637-qf4k1a",
-                      "text": "Scade",
-                      "status": "published",
-                      "references": [
-                        {
-                          "id": "reference-1789049458637-qs459y",
-                          "label": "Open Ansys SCADE 2025 R2 installation guide",
-                          "url": "/api/assets/r_v3u84vTLlp85WMu",
-                          "type": "pdf",
-                          "inline": false,
-                          "resourceKey": ""
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "software-item-1789049458637-s7y7cw",
-              "text": "CST Studio",
-              "status": "published",
-              "moreText": "25 Perpetual License",
-              "children": [
-                {
-                  "id": "software-item-1789049458637-2ysrua",
-                  "text": "Ubuntu",
-                  "status": "published",
-                  "children": [
-                    {
-                      "id": "software-link-1789050490577-xtamv6",
-                      "text": "Open CST Studio Ubuntu installation guide",
-                      "status": "published",
-                      "references": [
-                        {
-                          "id": "reference-1789049458637-tika75",
-                          "label": "Open CST Studio Ubuntu installation guide",
-                          "url": "/api/assets/r_kP6uHm5bLl05hpNL",
-                          "type": "pdf",
-                          "inline": false,
-                          "resourceKey": ""
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "id": "software-item-1789049458637-upg6zy",
-                  "text": "Windows",
-                  "status": "published",
-                  "children": [
-                    {
-                      "id": "software-link-1789050490577-qejnom",
-                      "text": "Open CST Studio Windows installation guide",
-                      "status": "published",
-                      "references": [
-                        {
-                          "id": "reference-1789049458637-zwfhvq",
-                          "label": "Open CST Studio Windows installation guide",
-                          "url": "/api/assets/r_tK6bQmLamuohspC8",
-                          "type": "pdf",
-                          "inline": false,
-                          "resourceKey": ""
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "software-item-1789049458637-hl5vtf",
-              "text": "IBM SPSS",
-              "status": "published",
-              "children": [
-                {
-                  "id": "software-item-1789049458637-zh9z52",
-                  "text": "IBM SPSS 29",
-                  "status": "published",
-                  "children": [
-                    {
-                      "id": "software-link-1789050490577-3012g4",
-                      "text": "Open IBM SPSS 29 installation guide",
-                      "status": "published",
-                      "references": [
-                        {
-                          "id": "reference-1789049458637-ygaw8g",
-                          "label": "Open IBM SPSS 29 installation guide",
-                          "url": "/api/assets/r_q5CnhjZPOLHtcYRW",
-                          "type": "pdf",
-                          "inline": false,
-                          "resourceKey": ""
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
               "id": "software-item-1789049458637-jnwjsb",
               "text": "Microsoft Office",
               "status": "published",
@@ -1622,6 +1687,103 @@
                           "type": "pdf",
                           "inline": false,
                           "resourceKey": ""
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "software-item-1789049458637-cwvblb",
+              "text": "SolidWorks",
+              "status": "published",
+              "children": [
+                {
+                  "id": "software-item-1789049458637-whka7s",
+                  "text": "SolidWorks 2015 SP02",
+                  "status": "published",
+                  "children": [
+                    {
+                      "id": "software-link-1789050490577-7nck4r",
+                      "text": "Open SolidWorks 2015 SP02 installation guide",
+                      "status": "published",
+                      "references": [
+                        {
+                          "id": "reference-1789049458637-ge6lrt",
+                          "label": "Open SolidWorks 2015 SP02 installation guide",
+                          "url": "/api/assets/r_GiJ01x2IQmFqld1v",
+                          "type": "pdf",
+                          "inline": false,
+                          "resourceKey": ""
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "software-item-1789049458637-goo08t",
+                  "text": "SolidWorks 2020 SP04",
+                  "status": "published",
+                  "children": [
+                    {
+                      "id": "software-link-1789050490577-tseqge",
+                      "text": "Open SolidWorks 2020 SP04 installation guide",
+                      "status": "published",
+                      "references": [
+                        {
+                          "id": "reference-1789049458637-n9xh9b",
+                          "label": "Open SolidWorks 2020 SP04 installation guide",
+                          "url": "/api/assets/r_VqSUXd3FSpaVIYT",
+                          "type": "pdf",
+                          "inline": false,
+                          "resourceKey": ""
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "software-item-1789049458637-cfx40v",
+                  "text": "SolidWorks 2022 SP02",
+                  "status": "published",
+                  "children": [
+                    {
+                      "id": "software-link-1789050490577-ulht8m",
+                      "text": "Open SolidWorks 2022 SP02 installation guide",
+                      "status": "published",
+                      "references": [
+                        {
+                          "id": "reference-1789049458637-lerts1",
+                          "label": "Open SolidWorks 2022 SP02 installation guide",
+                          "url": "/api/assets/r_lYGDIanOEtDy0Tmu",
+                          "type": "pdf",
+                          "inline": false,
+                          "resourceKey": ""
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "software-item-1789631776949-580w7o",
+                  "text": "SolidWorks 2026 SP03",
+                  "status": "published",
+                  "children": [
+                    {
+                      "id": "software-item-1789631884925-ybpfib",
+                      "text": "SolidWorks 2026 SP03.2 Installation Guide",
+                      "status": "published",
+                      "version": "3.2",
+                      "platform": "Windows",
+                      "references": [
+                        {
+                          "id": "software-reference-1789631884925-dents4",
+                          "label": "Open SolidWorks_2026_SP03.2_Installation_Guide",
+                          "url": "/api/assets/r_0b9bda8270b19e328c35a921",
+                          "type": "pdf",
+                          "inline": false,
+                          "resourceKey": "resources.softwaresupport.managed.software.ea773690ab3c45edbfa5c5eb180dd291"
                         }
                       ]
                     }
@@ -1707,6 +1869,7 @@
       "title": "VPN",
       "description": "Secure remote access workflow for approved users with FortiClient setup, credentials, and CIC-managed configuration.",
       "linkLabel": "Explore service",
+      "cardLink": "",
       "iconKey": "shield",
       "eyebrow": "Remote Access",
       "summary": "CIC provides VPN services to faculty for special requirements on a case-by-case basis. The service uses FortiClient and VPN credentials issued through CIC.",
@@ -1877,6 +2040,7 @@
       "title": "NTP",
       "description": "Campus time synchronization service for institute systems using the centrally provided CIC network time server.",
       "linkLabel": "Explore service",
+      "cardLink": "",
       "iconKey": "clock",
       "eyebrow": "Time Synchronization",
       "summary": "CIC provides a campus time-synchronization service for systems that need a stable institute time source inside IIT Kharagpur.",
@@ -1885,16 +2049,6 @@
           "title": "Service Information",
           "items": [
             "The NTP service is intended for use from within the IIT Kharagpur campus network.",
-            "The published network time server is ntp.iitkgp.ac.in.",
-            "The service is useful for servers, labs, and systems where accurate timestamps matter."
-          ],
-          "tables": [],
-          "highPriorityNotes": []
-        },
-        {
-          "title": "Service Information 1",
-          "items": [
-            "The NTPR service is intended for use from within the IIT Kharagpur campus network.",
             "The published network time server is ntp.iitkgp.ac.in.",
             "The service is useful for servers, labs, and systems where accurate timestamps matter."
           ],
@@ -1943,6 +2097,7 @@
       "title": "Meghamala",
       "description": "IIT Kharagpur cloud service for research computing, offering on-demand virtual machines and persistent storage on request.",
       "linkLabel": "Explore service",
+      "cardLink": "",
       "iconKey": "cloud",
       "eyebrow": "Private Cloud",
       "summary": "Meghamala is the IITKGP Cloud, conceptualized to address the computational needs of the research community at IIT Kharagpur through on-demand compute and storage services.",
@@ -1985,8 +2140,8 @@
               "references": [
                 {
                   "id": "reference-1789049458637-uv5oyz",
-                  "label": "Open Meghamala VM request form",
-                  "url": "/services/meghamala/request",
+                  "label": "Raise a ticket for a Meghamala VM",
+                  "url": "#raise-ticket",
                   "type": "link",
                   "inline": false,
                   "resourceKey": ""
@@ -2003,7 +2158,7 @@
           "title": "Requesting Meghamala Access",
           "items": [
             "Review the available VM configuration and operating system options.",
-            "Submit a VM request through the Meghamala request workflow.",
+            "Raise a CIC Helpdesk ticket to submit the VM request.",
             "Use the allocated VM and storage for the approved research or academic workload."
           ],
           "tables": [],
@@ -2016,13 +2171,6 @@
           "description": "Primary Meghamala page describing cloud compute and storage services.",
           "assetName": "",
           "fallbackUrl": "http://www.cic.iitkgp.ac.in/meghamala/services.html",
-          "kind": "Open page"
-        },
-        {
-          "title": "Request a Meghamala VM",
-          "description": "Request workflow for provisioning a Meghamala virtual machine.",
-          "assetName": "",
-          "fallbackUrl": "/services/meghamala/request",
           "kind": "Open page"
         }
       ],

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import { apiRequest } from "../lib/api";
+import BoldText from "../components/BoldText";
 
 const MONTH_INDEX = {
   jan: 0,
@@ -32,9 +33,11 @@ const MONTH_INDEX = {
 function parseTenderDate(value) {
   if (!value?.trim()) return null;
 
-  const match = value.trim().match(
-    /^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})(?:\s+(\d{1,2}):(\d{2})(?:\s*(AM|PM))?)?$/i,
-  );
+  const match = value
+    .trim()
+    .match(
+      /^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})(?:\s+(\d{1,2}):(\d{2})(?:\s*(AM|PM))?)?$/i,
+    );
   if (match) {
     const [, dayText, monthText, yearText, hourText, minuteText, meridiem] =
       match;
@@ -48,7 +51,13 @@ function parseTenderDate(value) {
       if (meridiem.toUpperCase() === "PM") hour += 12;
     }
 
-    const parsed = new Date(Number(yearText), month, Number(dayText), hour, minute);
+    const parsed = new Date(
+      Number(yearText),
+      month,
+      Number(dayText),
+      hour,
+      minute,
+    );
     if (
       parsed.getFullYear() !== Number(yearText) ||
       parsed.getMonth() !== month ||
@@ -108,9 +117,30 @@ function organizeTenders(tenders, now = new Date()) {
   return { active, archived };
 }
 
+function getTenderCorrigenda(tender) {
+  if (Array.isArray(tender.corrigenda)) {
+    return tender.corrigenda.filter((item) => item?.url);
+  }
+
+  return tender.corrigendumUrl
+    ? [
+        {
+          id: "legacy-corrigendum",
+          url: tender.corrigendumUrl,
+          fileName: tender.corrigendumFileName,
+          label: tender.corrigendumLabel,
+        },
+      ]
+    : [];
+}
+
 function tenderMatchesSearch(tender, query) {
   const normalizedQuery = query.trim().toLocaleLowerCase();
   if (!normalizedQuery) return true;
+
+  const corrigendaText = getTenderCorrigenda(tender)
+    .flatMap((item) => [item.fileName, item.label])
+    .join(" ");
 
   return [
     tender.title,
@@ -121,8 +151,7 @@ function tenderMatchesSearch(tender, query) {
     tender.corrigendumDetails,
     tender.pdfFileName,
     tender.pdfLabel,
-    tender.corrigendumFileName,
-    tender.corrigendumLabel,
+    corrigendaText,
   ].some((value) =>
     String(value ?? "")
       .toLocaleLowerCase()
@@ -140,70 +169,80 @@ function TenderDateLine({ label, value }) {
 }
 
 function TenderRows({ tenders }) {
-  return tenders.map((tender, index) => (
-    <tr
-      key={tender.id ?? `${tender.title}-${index}`}
-      className={index % 2 === 0 ? "bg-slate-50" : "bg-white"}
-    >
-      <td className="px-4 py-5 align-middle text-slate-950">{index + 1}</td>
-      <td className="px-6 py-5 align-top">
-        {tender.pdfUrl ? (
-          <a
-            href={tender.pdfUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="text-[1.05rem] font-semibold leading-7 tracking-[-0.01em] text-slate-900 transition hover:text-[#2e207f] hover:underline hover:decoration-2 hover:underline-offset-4"
-          >
-            {tender.title}
-          </a>
-        ) : (
-          <p className="text-[1.05rem] font-semibold leading-7 tracking-[-0.01em] text-slate-900">
-            {tender.title}
-          </p>
-        )}
-        {tender.refNo ? (
-          <p className="mt-3 text-slate-950">
-            <span className="font-bold">Ref No:</span> {tender.refNo}
-          </p>
-        ) : null}
-        {tender.pdfUrl ? (
-          <a
-            href={tender.pdfUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-3 inline-flex text-sm font-semibold text-cicBlue underline-offset-4 hover:underline"
-          >
-            {tender.pdfLabel || "View Tender PDF"}
-          </a>
-        ) : null}
-      </td>
-      <td className="space-y-3 px-6 py-5 align-top text-slate-950">
-        <TenderDateLine label="Start Date" value={tender.startDate} />
-        <TenderDateLine label="End Date" value={tender.endDate} />
-        <TenderDateLine label="Bid Opening Date" value={tender.bidOpeningDate} />
-      </td>
-      <td className="px-6 py-5 align-top text-slate-700">
-        <div className="flex flex-col items-start gap-3">
-          {tender.corrigendumDetails ? (
-            <p className="leading-6">{tender.corrigendumDetails}</p>
-          ) : null}
-          {tender.corrigendumUrl ? (
+  return tenders.map((tender, index) => {
+    const corrigenda = getTenderCorrigenda(tender);
+
+    return (
+      <tr
+        key={tender.id ?? `${tender.title}-${index}`}
+        className={index % 2 === 0 ? "bg-slate-50" : "bg-white"}
+      >
+        <td className="px-4 py-5 align-middle text-slate-950">{index + 1}</td>
+        <td className="px-6 py-5 align-top">
+          {tender.pdfUrl ? (
             <a
-              href={tender.corrigendumUrl}
+              href={tender.pdfUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-lg bg-[#2e207f] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#17107a] focus:outline-none focus:ring-2 focus:ring-[#2e207f] focus:ring-offset-2"
+              className="text-[1.05rem] font-semibold leading-7 tracking-[-0.01em] text-slate-900 transition hover:text-[#2e207f] hover:underline hover:decoration-2 hover:underline-offset-4"
             >
-              {tender.corrigendumLabel || "View Corrigendum"}
+              <BoldText>{tender.title}</BoldText>
+            </a>
+          ) : (
+            <p className="text-[1.05rem] font-semibold leading-7 tracking-[-0.01em] text-slate-900">
+              <BoldText>{tender.title}</BoldText>
+            </p>
+          )}
+          {tender.refNo ? (
+            <p className="mt-3 text-slate-950">
+              <span className="font-bold">Ref No:</span> {tender.refNo}
+            </p>
+          ) : null}
+          {tender.pdfUrl ? (
+            <a
+              href={tender.pdfUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-flex text-sm font-semibold text-cicBlue underline-offset-4 hover:underline"
+            >
+              {tender.pdfLabel || "View Tender PDF"}
             </a>
           ) : null}
-          {!tender.corrigendumDetails && !tender.corrigendumUrl ? (
-            <span className="text-slate-400">—</span>
-          ) : null}
-        </div>
-      </td>
-    </tr>
-  ));
+        </td>
+        <td className="space-y-3 px-6 py-5 align-top text-slate-950">
+          <TenderDateLine label="Start Date" value={tender.startDate} />
+          <TenderDateLine label="End Date" value={tender.endDate} />
+          <TenderDateLine
+            label="Bid Opening Date"
+            value={tender.bidOpeningDate}
+          />
+        </td>
+        <td className="px-6 py-5 align-top text-slate-700">
+          <div className="flex flex-col items-start gap-3">
+            {tender.corrigendumDetails ? (
+              <p className="leading-6">
+                <BoldText>{tender.corrigendumDetails}</BoldText>
+              </p>
+            ) : null}
+            {corrigenda.map((item, corrigendumIndex) => (
+              <a
+                key={item.id ?? item.url}
+                href={item.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center rounded-lg bg-[#2e207f] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#17107a] focus:outline-none focus:ring-2 focus:ring-[#2e207f] focus:ring-offset-2"
+              >
+                {item.label || `View Corrigendum ${corrigendumIndex + 1}`}
+              </a>
+            ))}
+            {!tender.corrigendumDetails && !corrigenda.length ? (
+              <span className="text-slate-400">—</span>
+            ) : null}
+          </div>
+        </td>
+      </tr>
+    );
+  });
 }
 
 function TenderTable({ tenders, loading = false, error = "", emptyMessage }) {
@@ -226,7 +265,10 @@ function TenderTable({ tenders, loading = false, error = "", emptyMessage }) {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan="4" className="px-6 py-10 text-center text-slate-500">
+                <td
+                  colSpan="4"
+                  className="px-6 py-10 text-center text-slate-500"
+                >
                   Loading tenders...
                 </td>
               </tr>
@@ -240,7 +282,10 @@ function TenderTable({ tenders, loading = false, error = "", emptyMessage }) {
             ) : null}
             {!loading && !error && tenders.length === 0 ? (
               <tr>
-                <td colSpan="4" className="px-6 py-10 text-center text-slate-500">
+                <td
+                  colSpan="4"
+                  className="px-6 py-10 text-center text-slate-500"
+                >
                   {emptyMessage}
                 </td>
               </tr>
@@ -397,7 +442,9 @@ function Tenders() {
 
           {searchQuery ? (
             <p className="mt-4 text-sm text-slate-600" aria-live="polite">
-              {visibleTenders.length} {visibleTenders.length === 1 ? "result" : "results"} for &ldquo;{searchQuery}&rdquo; in {selectedTenderView} tenders.
+              {visibleTenders.length}{" "}
+              {visibleTenders.length === 1 ? "result" : "results"} for &ldquo;
+              {searchQuery}&rdquo; in {selectedTenderView} tenders.
             </p>
           ) : null}
 
@@ -409,8 +456,8 @@ function Tenders() {
               searchQuery
                 ? `No ${selectedTenderView} tenders match “${searchQuery}”.`
                 : selectedTenderView === "archived"
-                ? "No archived tenders are available."
-                : "No active tenders are available right now."
+                  ? "No archived tenders are available."
+                  : "No active tenders are available right now."
             }
           />
         </section>
