@@ -138,6 +138,12 @@ function Footer() {
         </div>
       </div>
       <IpAddressModal isOpen={isIpModalOpen} onClose={closeIpModal} />
+      <p
+        aria-hidden="true"
+        className="mx-auto mt-6 max-w-6xl px-4 font-mono text-[11px] tracking-[0.25em] text-blue-200/30 transition-colors duration-700 hover:text-cyan-200/70 sm:px-6"
+      >
+        01110000 01101001 01101110 01100111
+      </p>
     </footer>
   );
 }

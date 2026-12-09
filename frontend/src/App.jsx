@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import MainLayout from "./components/MainLayout";
 import AdminAccessGate from "./components/AdminAccessGate";
+import PacketRunnerEasterEgg from "./components/easter-egg/PacketRunnerEasterEgg";
 import Home from "./pages/Home";
 import Infrastructure from "./pages/Infrastructure";
 import Services from "./pages/Services";
@@ -77,6 +78,7 @@ function App() {
           />
         </Route>
       </Routes>
+      <PacketRunnerEasterEgg />
     </BrowserRouter>
   );
 }

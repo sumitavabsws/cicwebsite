@@ -24,6 +24,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
+from packet_runner import configure as configure_packet_runner
+from packet_runner import router as packet_runner_router
 from resource_registry import (
     RESOURCE_ROOTS,
     get_record_by_key,
@@ -1388,6 +1390,8 @@ def require_admin(
 
 
 app = FastAPI(title="CIC CMS Backend")
+app.include_router(packet_runner_router)
+configure_packet_runner(get_request_ip)
 ensure_media_dirs()
 sync_registry()
 
