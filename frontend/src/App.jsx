@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import MainLayout from "./components/MainLayout";
+import { FootfallProvider } from "./components/FootfallCounter";
 import AdminAccessGate from "./components/AdminAccessGate";
+import Repo from "./pages/Repo";
 import PacketRunnerEasterEgg from "./components/easter-egg/PacketRunnerEasterEgg";
 import Home from "./pages/Home";
 import Infrastructure from "./pages/Infrastructure";
@@ -26,10 +28,12 @@ import WiFiAuthentication from "./pages/services/WiFiAuthentication";
 function App() {
   return (
     <BrowserRouter>
+      <FootfallProvider>
       <Routes>
         <Route path="/document" element={<DocumentViewer />} />
         <Route path="/check-my-ip" element={<CheckMyIp />} />
         <Route path="/forms-downloads" element={<FormsDownloads />} />
+        <Route path="/repo/*" element={<Repo />} />
 
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
@@ -79,6 +83,7 @@ function App() {
         </Route>
       </Routes>
       <PacketRunnerEasterEgg />
+      </FootfallProvider>
     </BrowserRouter>
   );
 }

@@ -1,29 +1,132 @@
 [
   {
+    "id": "tender-1798006909524-a2a347",
+    "title": "Procurement of Endpoint Security Solution with EDR XDR capabilities for the period of 5 years",
+    "refNo": "IIT/CIC/XDR/2026-27/42",
+    "startDate": "21 Dec 2026 06:00 PM",
+    "endDate": "12 Jan 2027 01:00 PM",
+    "bidOpeningDate": "12 Jan 2027 04:30 PM",
+    "corrigendumDetails": "",
+    "pdfLabel": "View Tender PDF",
+    "pdfUrl": "/api/assets/r_93a0a0294b46862506926982",
+    "pdfFileName": "1797936088_590fac606da298f95b4f.pdf",
+    "corrigenda": []
+  },
+  {
+    "id": "tender-1798006731119-e7fd68",
+    "title": "Passive network infrastructure upgradation in BC Roy, RP, RK, SAM and GH Halls of Residence (Phase II)",
+    "refNo": "IIT/CIC/HALL NETWORK/PASSIVE (Phase-II)/2026-27/43",
+    "startDate": "21 Dec 2026 05:30 PM",
+    "endDate": "13 Jan 2027 01:00 PM",
+    "bidOpeningDate": "13 Jan 2027 05:00 PM",
+    "corrigendumDetails": "",
+    "pdfLabel": "View Tender PDF",
+    "pdfUrl": "/api/assets/r_207f8a5cb58b2af6d6df68ec",
+    "pdfFileName": "1797935913_4746e3a41e56dffe5571.pdf",
+    "corrigenda": []
+  },
+  {
+    "id": "tender-1798006559253-8901b4",
+    "title": "Procurement of virtualization software licenses for the period of three years",
+    "refNo": "IIT/CIC/VM/2026-27/37",
+    "startDate": "18 Dec 2026 06:00 PM",
+    "endDate": "11 Jan 2027 01:00 PM",
+    "bidOpeningDate": "11 Jan 2027 04:30 PM",
+    "corrigendumDetails": "",
+    "pdfLabel": "View Tender PDF",
+    "pdfUrl": "/api/assets/r_b87a42bbd9f4960b6e75d814",
+    "pdfFileName": "1797669350_83a5b981f293a94324a9.pdf",
+    "corrigenda": []
+  },
+  {
+    "id": "tender-1796362308086-eac76c",
+    "title": "Procurement of MestReNova (Mnova) NMR 150-User Academic License (Latest Version) with 3 Years Active Support Plan",
+    "refNo": "IIT/CIC/MNOVA/2026-27/40 dated: 27/11/2026",
+    "startDate": "27 Nov 2026 05:00 PM",
+    "endDate": "21 Dec 2026 01:00 PM",
+    "bidOpeningDate": "21 Dec 2026 05:00 PM",
+    "corrigendumDetails": "",
+    "pdfLabel": "View Tender PDF",
+    "pdfUrl": "/api/assets/r_5099c9e365124ebfa35cb1fa",
+    "pdfFileName": "27-11-2026 MNova Tender.pdf",
+    "corrigenda": []
+  },
+  {
+    "id": "tender-1795095388918-d37cde",
+    "title": "PAC Procurement of OriginLab Professional V2026 or Latest Version \u2013 Academic Use Concurrent Network Floating License with 3-Year Service Subscription for 300 Users",
+    "refNo": "IIT/CIC/ORIGINLAB/2026-27/39",
+    "startDate": "16 Nov 2026 01:00 PM",
+    "endDate": "7 Dec 2026 01:00 PM",
+    "bidOpeningDate": "7 Dec 2026 05:00 PM",
+    "corrigendumDetails": "",
+    "pdfLabel": "View Tender PDF",
+    "pdfUrl": "/api/assets/r_b7824e2362cf2ee08da2c34a",
+    "pdfFileName": "16-11-2025 Origin Lab Pro Tender.pdf",
+    "corrigenda": []
+  },
+  {
     "id": "tender-1792135805162-445f94",
     "title": "Procurement of GraphPad Prism v10 Software  (50 Academic-Use Cloud-Based Licences for One Year)",
     "refNo": "IIT/CIC/GRAPHPAD/PAC/2026-2027/36",
     "startDate": "16 Oct 2026 01:00 PM",
-    "endDate": "9 Nov 2026 01:00 PM",
-    "bidOpeningDate": "9 Nov 2026 05:00 PM",
+    "endDate": "30 Nov 2026 01:00 PM",
+    "bidOpeningDate": "30 Nov 2026 05:00 PM",
     "corrigendumDetails": "",
     "pdfLabel": "View Tender PDF",
     "pdfUrl": "/api/assets/r_d36fe83325f0e173dd5d8cf9",
     "pdfFileName": "16-10-2026 GraphPad Prism Tender.pdf",
-    "corrigenda": []
+    "corrigenda": [
+      {
+        "id": "corrigendum-41ccc5681aa64558a2c85cd64d57de6e",
+        "url": "/api/assets/r_6cf9ade2aa8aec1fadeb5c7d",
+        "fileName": "26723 CorriIITCICGRAPHPADPAC2026-202736.pdf",
+        "label": "View Corrigendum 1"
+      },
+      {
+        "id": "corrigendum-42b2f35a1b9b40d5af6b5a11f3999869",
+        "url": "/api/assets/r_7f3d92a27d8b347bb77d813b",
+        "fileName": "26759 CorriIITCICGRAPHPAD2026-202736.pdf",
+        "label": "View Corrigendum 2"
+      }
+    ]
   },
   {
     "id": "tender-1791985221897-231aff",
     "title": "Procurement of Identity based secure network edge policy Enforcement system",
     "refNo": "IIT/CIC/IBNE/2026-27/34",
     "startDate": "14 Oct 2026 03:00 PM",
-    "endDate": "17 Nov 2026 01:00 PM",
-    "bidOpeningDate": "17 Nov 2026 04:30 PM",
+    "endDate": "14 Dec 2026 01:00 PM",
+    "bidOpeningDate": "14 Dec 2026 04:30 PM",
     "corrigendumDetails": "",
     "pdfLabel": "View Tender PDF",
     "pdfUrl": "/api/assets/r_fce515c6906ade21e8569eae",
     "pdfFileName": "1791972821_26659  IITCICIBNE2026-2734.pdf",
-    "corrigenda": []
+    "corrigenda": [
+      {
+        "id": "corrigendum-443a72d6932f437bb4e421f4fc1bff46",
+        "url": "/api/assets/r_29257f6ad45f04a81e4a7ae1",
+        "fileName": "26705 CorriIITCICIBNE2026-2734.pdf",
+        "label": "View Corrigendum 1"
+      },
+      {
+        "id": "corrigendum-3d952a0435a348aab1f7111d48bd78d1",
+        "url": "/api/assets/r_c2129d71d92cefe309ecf902",
+        "fileName": "26734 corriIITCICIBNE2026-2734.pdf",
+        "label": "View Corrigendum 2"
+      },
+      {
+        "id": "corrigendum-5cca7d61ae9842cd94ff6105d27cb0c9",
+        "url": "/api/assets/r_1d899fb18d44461379cb0c4b",
+        "fileName": "26773 CorriIITCICIBNE2026-2734.pdf",
+        "label": "View Corrigendum 3"
+      },
+      {
+        "id": "corrigendum-e25f2f01130e4cc485e454b75d3fbab7",
+        "url": "/api/assets/r_3b66879e043a417a2e2e8829",
+        "fileName": "Corrigendum 4.pdf",
+        "label": "View Corrigendum 4"
+      }
+    ]
   },
   {
     "id": "tender-1791964001228-e1aec6",

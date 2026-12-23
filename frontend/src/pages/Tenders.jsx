@@ -248,7 +248,8 @@ function TenderRows({ tenders }) {
 function TenderTable({ tenders, loading = false, error = "", emptyMessage }) {
   return (
     <div className="mt-5 overflow-hidden border border-slate-200 bg-white shadow-sm">
-      <div className="overflow-x-auto">
+      <p className="px-4 py-2 text-xs text-slate-600 lg:hidden">Swipe horizontally to view all tender details.</p>
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Tender details, scroll horizontally">
         <table className="w-full min-w-[960px] border-collapse text-left">
           <thead className="bg-[#2e207f] text-white">
             <tr>
@@ -349,13 +350,13 @@ function Tenders() {
   }
 
   return (
-    <div className="bg-white py-24">
+    <div className="bg-white py-10 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-[1640px] px-4 sm:px-6 2xl:px-10">
         <div className="max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-cicBlue">
             Tenders
           </p>
-          <h1 className="mt-4 text-4xl font-black leading-tight text-slate-950 md:text-5xl">
+          <h1 className="mt-4 text-3xl font-black sm:text-4xl leading-tight text-slate-950 md:text-5xl">
             CIC tenders
           </h1>
           <p className="mt-8 text-lg leading-9 text-slate-600">

@@ -101,7 +101,7 @@ function Policies() {
               Policies
             </p>
 
-            <h1 className="mt-4 text-4xl font-black leading-tight text-slate-950 md:text-5xl">
+            <h1 className="mt-4 text-3xl font-black sm:text-4xl leading-tight text-slate-950 md:text-5xl">
               {activeItem?.title ?? activeGroup.title}
             </h1>
 

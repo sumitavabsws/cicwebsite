@@ -61,7 +61,7 @@ function CyberSecurity() {
   }, [activeSection]);
 
   return (
-    <div className="bg-white py-24">
+    <div className="bg-white py-10 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-[1640px] px-4 sm:px-6 2xl:px-10">
         <div className="grid gap-12 xl:grid-cols-[0.84fr_1.16fr]">
           <div className="max-w-3xl">
@@ -69,7 +69,7 @@ function CyberSecurity() {
               CIC Cyber Security
             </p>
 
-            <h1 className="mt-4 text-4xl font-black leading-tight text-slate-900 md:text-5xl">
+            <h1 className="mt-4 text-3xl font-black sm:text-4xl leading-tight text-slate-900 md:text-5xl">
               {activeContent.heading}
             </h1>
 
@@ -140,16 +140,16 @@ function CyberSecurity() {
                           target={isPdf ? "_blank" : undefined}
                           rel={isPdf ? "noreferrer" : undefined}
                           download={isPdf ? undefined : file.name}
-                          className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-blue-50"
+                          className="flex items-start justify-between gap-3 px-3 py-4 sm:gap-4 sm:px-5 transition hover:bg-blue-50"
                         >
                           <span className="flex min-w-0 items-center gap-3">
                             <FileText className="h-5 w-5 flex-none text-cicBlue" />
-                            <span className="truncate font-semibold text-slate-800">
+                            <span className="min-w-0 break-words font-semibold text-slate-800">
                               {displayName}
                             </span>
                           </span>
                           {isPdf ? (
-                            <span className="text-sm font-semibold text-cicBlue">
+                            <span className="shrink-0 text-xs font-semibold text-cicBlue sm:text-sm">
                               Open PDF
                             </span>
                           ) : (

@@ -24,8 +24,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
+from footfall import router as footfall_router
 from packet_runner import configure as configure_packet_runner
 from packet_runner import router as packet_runner_router
+from repo_changes import router as repo_changes_router
+from repo_changes import start_sweeper as start_repo_sweeper
+from repo_index import configure as configure_repo_index
+from repo_index import router as repo_index_router
 from resource_registry import (
     RESOURCE_ROOTS,
     get_record_by_key,
@@ -1390,8 +1395,14 @@ def require_admin(
 
 
 app = FastAPI(title="CIC CMS Backend")
+app.include_router(footfall_router)
 app.include_router(packet_runner_router)
 configure_packet_runner(get_request_ip)
+app.include_router(repo_index_router)
+configure_repo_index(lambda request: is_internal_request(request))
+app.include_router(repo_changes_router)
+# Reads all of swrepo hourly for "What's new"; not at import, so tests never crawl.
+app.add_event_handler("startup", start_repo_sweeper)
 ensure_media_dirs()
 sync_registry()
 
@@ -1696,6 +1707,64 @@ async def create_admin_resource(
         destination.unlink(missing_ok=True)
         raise
     return admin_resource_payload(record)
+
+
+def remove_document_references(value: Any, key: str, urls: set[str]) -> Any:
+    if isinstance(value, list):
+        return [cleaned for item in value
+                if (cleaned := remove_document_references(item, key, urls)) is not None]
+    if isinstance(value, dict):
+        if value.get("resourceKey") == key or any(
+            value.get(field) in urls for field in ("url", "href")
+            if isinstance(value.get(field), str)
+        ):
+            return None
+        cleaned = {name: remove_document_references(item, key, urls)
+                   for name, item in value.items()}
+        # Remove document leaves, retaining folders that still have children.
+        if value.get("references") and not cleaned.get("references") and not cleaned.get("children"):
+            return None
+        return cleaned
+    if isinstance(value, str) and value in urls:
+        return ""
+    return value
+
+
+@app.delete("/api/admin/resources/{resource_key:path}")
+def delete_admin_resource(resource_key: str, _: str = Depends(require_admin)) -> dict[str, Any]:
+    with RESOURCE_REPLACE_LOCK:
+        record = get_record_by_key(resource_key)
+        if record is None or not record["storage"].startswith("resources/softwaresupport/"):
+            raise HTTPException(status_code=404, detail="Software document was not found.")
+        destination = resolve_record_path(record)
+        urls = {public_url(record), f"/api/{record['storage']}", f"/{record['storage']}"}
+        paths = [CONTENT_FILE, SEED_CONTENT_FILE, CONFIG_FILE, TENDERS_FILE, TEAMS_FILE, TEAMS_SEED_FILE]
+        originals = {path: path.read_bytes() for path in paths if path.exists()}
+        updates = {}
+        for path, data in originals.items():
+            content = json.loads(data)
+            cleaned = remove_document_references(content, resource_key, urls)
+            if cleaned != content:
+                updates[path] = (json.dumps(cleaned, indent=2, ensure_ascii=True) + "\n").encode()
+        backup = destination.with_name(f".{destination.name}.{uuid.uuid4().hex}.deleted")
+        moved = False
+        try:
+            if destination.exists():
+                os.replace(destination, backup)
+                moved = True
+            for path, data in updates.items():
+                path.write_bytes(data)
+            unregister_file("resources", destination)
+        except Exception:
+            for path in updates:
+                path.write_bytes(originals[path])
+            if moved:
+                os.replace(backup, destination)
+            restore_record(record)
+            raise
+        if moved:
+            backup.unlink()
+        return {"deletedKey": resource_key, "urls": sorted(urls), "content": read_content()}
 
 
 @app.put("/api/admin/resources/{resource_key:path}")
@@ -2178,6 +2247,86 @@ async def upload_cyber_security_safeguard(
         "type": "pdf",
         "url": public_url(resource),
     }
+
+
+@app.post("/api/uploads/cyber-security-guideline")
+async def upload_cyber_security_guideline(
+    file: UploadFile = File(...),
+    _: str = Depends(require_admin),
+) -> dict[str, str]:
+    return await upload_cyber_security_pdf(file, CYBER_SECURITY_GUIDELINES_DIR)
+
+
+@app.post("/api/uploads/cyber-security-awareness")
+async def upload_cyber_security_awareness(
+    file: UploadFile = File(...),
+    _: str = Depends(require_admin),
+) -> dict[str, str]:
+    return await upload_cyber_security_pdf(file, CYBER_SECURITY_AWARENESS_DIR)
+
+
+async def upload_cyber_security_pdf(file: UploadFile, directory: Path) -> dict[str, str]:
+    original_name = Path(file.filename or "").name
+    if Path(original_name).suffix.lower() != ".pdf":
+        raise HTTPException(status_code=400, detail="Please upload a valid PDF file.")
+    file_bytes = await file.read(MAX_CYBER_SECURITY_PDF_SIZE_BYTES + 1)
+    if len(file_bytes) > MAX_CYBER_SECURITY_PDF_SIZE_BYTES:
+        raise HTTPException(status_code=400, detail="PDF must be 25 MB or smaller.")
+    if not file_bytes.startswith(b"%PDF-"):
+        raise HTTPException(status_code=400, detail="Please upload a valid PDF file.")
+    stem = "".join(
+        character if character.isalnum() or character in {" ", "-", "_"} else "-"
+        for character in Path(original_name).stem
+    ).strip(" .-_")
+    stem = " ".join(stem.split())[:120] or "document"
+    directory.mkdir(parents=True, exist_ok=True)
+    counter = 1
+    while True:
+        filename = f"{stem}.pdf" if counter == 1 else f"{stem} ({counter}).pdf"
+        destination = directory / filename
+        try:
+            with destination.open("xb") as output:
+                output.write(file_bytes)
+            break
+        except FileExistsError:
+            counter += 1
+    try:
+        resource = register_file("resources", destination)
+    except Exception:
+        destination.unlink(missing_ok=True)
+        raise
+    return {"name": filename, "type": "pdf", "url": public_url(resource)}
+
+
+@app.delete("/api/cyber-security-guidelines")
+def delete_cyber_security_guideline(
+    filename: str,
+    _: str = Depends(require_admin),
+) -> dict[str, str]:
+    return delete_cyber_security_document(filename, CYBER_SECURITY_GUIDELINES_DIR)
+
+
+@app.delete("/api/cyber-security-awareness")
+def delete_cyber_security_awareness(
+    filename: str,
+    _: str = Depends(require_admin),
+) -> dict[str, str]:
+    return delete_cyber_security_document(filename, CYBER_SECURITY_AWARENESS_DIR)
+
+
+def delete_cyber_security_document(filename: str, directory: Path) -> dict[str, str]:
+    root = directory.resolve()
+    target = (root / filename).resolve()
+    if (
+        not filename or "/" in filename or "\\" in filename
+        or target.parent != root
+    ):
+        raise HTTPException(status_code=400, detail="Invalid document filename.")
+    if not target.is_file():
+        raise HTTPException(status_code=404, detail="Document was not found.")
+    unregister_file("resources", target)
+    target.unlink()
+    return {"status": "success"}
 
 
 @app.delete("/api/cyber-security-safeguards")

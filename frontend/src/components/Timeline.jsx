@@ -26,7 +26,7 @@ function Timeline() {
             Our Story
           </p>
 
-          <h2 className="mt-4 text-4xl font-black leading-tight text-slate-950 md:text-5xl">
+          <h2 className="mt-4 text-3xl font-black sm:text-4xl leading-tight text-slate-950 md:text-5xl">
             A continuing evolution of campus computing and connectivity
           </h2>
 

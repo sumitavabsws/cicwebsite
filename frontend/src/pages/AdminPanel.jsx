@@ -16,6 +16,7 @@ import { useSiteContent } from "../context/SiteContentContext";
 import { serviceIconOptions } from "../data/services";
 import { apiRequest, uploadFile } from "../lib/api";
 import SoftwareManager from "../components/SoftwareManager";
+import DescriptionFormatToolbar from "../components/DescriptionFormatToolbar";
 
 const MAX_TEAM_PHOTO_SIZE_BYTES = Number(
   import.meta.env.VITE_MAX_TEAM_PHOTO_SIZE_BYTES ?? 200 * 1024,
@@ -739,6 +740,7 @@ function NoticeEventManager({
 }) {
   const [uploading, setUploading] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const descriptionRef = useRef(null);
   const isNotice = label === "Notice";
   const visibleItems = useMemo(() => {
     if (!isNotice) return items;
@@ -956,11 +958,12 @@ function NoticeEventManager({
           />
         </label>
 
-        <label className="grid gap-2 text-sm font-medium text-slate-700">
-          Date
+        <div className="grid gap-2 text-sm font-medium text-slate-700">
+          <label htmlFor={`update-${label.toLowerCase()}-date`}>Date</label>
           {label === "Notice" ? (
             <div className="flex gap-2">
               <input
+                id={`update-${label.toLowerCase()}-date`}
                 type="text"
                 inputMode="numeric"
                 value={draft.date}
@@ -982,6 +985,16 @@ function NoticeEventManager({
                 </span>
                 <input
                   type="date"
+                  onClick={(event) => {
+                    const input = event.currentTarget;
+                    if (typeof input.showPicker === "function") {
+                      try {
+                        input.showPicker();
+                      } catch {
+                        input.focus();
+                      }
+                    }
+                  }}
                   value={formatNoticeDateToIso(draft.date)}
                   onChange={(event) =>
                     setDraft((currentDraft) => ({
@@ -996,6 +1009,7 @@ function NoticeEventManager({
             </div>
           ) : (
             <input
+              id={`update-${label.toLowerCase()}-date`}
               value={draft.date}
               onChange={(event) =>
                 setDraft((currentDraft) => ({
@@ -1011,11 +1025,15 @@ function NoticeEventManager({
               Type the date as dd-mm-yyyy or select it from the calendar.
             </span>
           ) : null}
-        </label>
+        </div>
 
-        <label className="grid gap-2 text-sm font-medium text-slate-700">
-          Description
+        <div className="grid gap-2 text-sm font-medium text-slate-700">
+          <label htmlFor={`update-${label.toLowerCase()}-description`}>
+            Description
+          </label>
           <textarea
+            id={`update-${label.toLowerCase()}-description`}
+            ref={descriptionRef}
             rows="4"
             value={draft.description}
             onChange={(event) =>
@@ -1026,7 +1044,16 @@ function NoticeEventManager({
             }
             className="rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-cicBlue"
           />
-        </label>
+          {isNotice ? (
+            <DescriptionFormatToolbar
+              textareaRef={descriptionRef}
+              value={draft.description}
+              onChange={(description) =>
+                setDraft((currentDraft) => ({ ...currentDraft, description }))
+              }
+            />
+          ) : null}
+        </div>
 
         <div className="grid gap-4 md:grid-cols-2">
           <label className="grid gap-2 text-sm font-medium text-slate-700">
@@ -2732,7 +2759,11 @@ function ResourcesManager({ adminToken, setMessage }) {
   );
 }
 
-function SafeguardsManager({ adminToken, setMessage }) {
+function CyberSecurityLibraryManager({ adminToken, setMessage, library = "safeguards" }) {
+  const singular = { guidelines: "Guideline", awareness: "Awareness", safeguards: "Safeguard" }[library];
+  const label = { guidelines: "Guidelines", awareness: "Awareness", safeguards: "Safeguards" }[library];
+  const endpoint = `/cyber-security-${library}`;
+  const uploadEndpoint = `/uploads/cyber-security-${singular.toLowerCase()}`;
   const [files, setFiles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
@@ -2741,14 +2772,14 @@ function SafeguardsManager({ adminToken, setMessage }) {
   const loadFiles = useCallback(async () => {
     setLoading(true);
     try {
-      const response = await apiRequest("/cyber-security-safeguards");
+      const response = await apiRequest(endpoint);
       setFiles(Array.isArray(response) ? response : []);
     } catch (error) {
       setMessage({ type: "error", text: error.message });
     } finally {
       setLoading(false);
     }
-  }, [setMessage]);
+  }, [setMessage, endpoint]);
 
   useEffect(() => {
     loadFiles();
@@ -2767,14 +2798,19 @@ function SafeguardsManager({ adminToken, setMessage }) {
       return;
     }
 
+    if (file.size > 25 * 1024 * 1024) {
+      setMessage({ type: "error", text: "PDF must be 25 MB or smaller." });
+      return;
+    }
+
     setUploading(true);
     setMessage(null);
     try {
-      await uploadFile("/uploads/cyber-security-safeguard", file, adminToken);
+      await uploadFile(uploadEndpoint, file, adminToken);
       await loadFiles();
       setMessage({
         type: "success",
-        text: "Safeguard PDF uploaded and published successfully.",
+        text: `${singular} PDF uploaded and published successfully.`,
       });
     } catch (error) {
       setMessage({ type: "error", text: error.message });
@@ -2790,13 +2826,13 @@ function SafeguardsManager({ adminToken, setMessage }) {
     setMessage(null);
     try {
       await apiRequest(
-        `/cyber-security-safeguards?filename=${encodeURIComponent(file.name)}`,
+        `${endpoint}?filename=${encodeURIComponent(file.name)}`,
         { method: "DELETE", token: adminToken },
       );
       setFiles((currentFiles) =>
         currentFiles.filter((item) => item.name !== file.name),
       );
-      setMessage({ type: "success", text: "Safeguard PDF deleted." });
+      setMessage({ type: "success", text: `${singular} document deleted.` });
     } catch (error) {
       setMessage({ type: "error", text: error.message });
     } finally {
@@ -2811,11 +2847,11 @@ function SafeguardsManager({ adminToken, setMessage }) {
           <ShieldCheck className="h-6 w-6" />
         </div>
         <h3 className="mt-5 text-xl font-bold text-slate-900">
-          Upload Safeguard PDF
+          Upload {singular} PDF
         </h3>
         <p className="mt-2 text-sm leading-6 text-slate-600">
           Uploaded PDFs are published immediately under Cyber Security →
-          Safeguards. Maximum file size: 25 MB.
+          {library === "guidelines" ? "Guideline" : label}. Maximum file size: 25 MB.
         </p>
         <label className="mt-6 grid gap-2 text-sm font-medium text-slate-700">
           Select PDF
@@ -2838,10 +2874,10 @@ function SafeguardsManager({ adminToken, setMessage }) {
         <div className="flex items-center justify-between gap-4">
           <div>
             <h3 className="text-xl font-bold text-slate-900">
-              Published Safeguards
+              Published {label}
             </h3>
             <p className="mt-1 text-sm text-slate-600">
-              Manage the PDFs currently visible on the public page.
+              Manage the documents currently visible on the public page.
             </p>
           </div>
           <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold text-slate-600">
@@ -2850,7 +2886,7 @@ function SafeguardsManager({ adminToken, setMessage }) {
         </div>
 
         {loading ? (
-          <p className="mt-6 text-sm text-slate-500">Loading safeguards...</p>
+          <p className="mt-6 text-sm text-slate-500">Loading {label.toLowerCase()}...</p>
         ) : files.length ? (
           <div className="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200">
             {files.map((file) => (
@@ -2880,7 +2916,7 @@ function SafeguardsManager({ adminToken, setMessage }) {
           </div>
         ) : (
           <p className="mt-6 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5 text-sm text-slate-500">
-            No safeguard PDFs have been uploaded yet.
+            No {singular.toLowerCase()} PDFs have been uploaded yet.
           </p>
         )}
       </section>
@@ -2914,6 +2950,7 @@ function AdminPanel() {
   } = useAdminAuth();
 
   const [activeTab, setActiveTab] = useState("notices");
+  const [cyberLibrary, setCyberLibrary] = useState("guidelines");
   const [message, setMessage] = useState(null);
   const [loginDraft, setLoginDraft] = useState({ username: "", password: "" });
   const [loginLoading, setLoginLoading] = useState(false);
@@ -2936,6 +2973,7 @@ function AdminPanel() {
       { id: "tenders", label: "Tenders" },
       { id: "resources", label: "Resources" },
       { id: "safeguards", label: "Safeguards" },
+      { id: "guidelines", label: "Guidelines & Awareness" },
     ],
     [],
   );
@@ -2985,7 +3023,7 @@ function AdminPanel() {
 
   if (authLoading) {
     return (
-      <div className="bg-white py-24">
+      <div className="bg-white py-10 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-[1640px] px-4 sm:px-6 2xl:px-10">
           <div className="max-w-xl border-t border-slate-200 pt-8 text-center">
             <p className="text-slate-600">Checking admin session...</p>
@@ -3016,7 +3054,7 @@ function AdminPanel() {
     };
 
     return (
-      <div className="bg-white py-24">
+      <div className="bg-white py-10 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-[1640px] px-4 sm:px-6 2xl:px-10">
           <form
             onSubmit={handleAdminLogin}
@@ -3093,7 +3131,7 @@ function AdminPanel() {
   }
 
   return (
-    <div className="bg-white py-24">
+    <div className="bg-white py-10 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-[1640px] px-4 sm:px-6 2xl:px-10">
         <div className="mb-10 grid gap-8 border-b border-slate-200 pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
@@ -3291,8 +3329,32 @@ function AdminPanel() {
             />
           ) : null}
 
+          {activeTab === "guidelines" ? (
+            <div className="space-y-6">
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Cyber Security library">
+                {["guidelines", "awareness"].map((library) => (
+                  <button
+                    key={library}
+                    type="button"
+                    aria-pressed={cyberLibrary === library}
+                    onClick={() => { setCyberLibrary(library); setMessage(null); }}
+                    className={`rounded-xl px-5 py-3 text-sm font-semibold transition ${cyberLibrary === library ? "bg-cicBlue text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}
+                  >
+                    {library === "guidelines" ? "Guidelines" : "Awareness"}
+                  </button>
+                ))}
+              </div>
+              <CyberSecurityLibraryManager
+                key={cyberLibrary}
+                library={cyberLibrary}
+                adminToken={adminUser?.token ?? ""}
+                setMessage={setMessage}
+              />
+            </div>
+          ) : null}
+
           {activeTab === "safeguards" ? (
-            <SafeguardsManager
+            <CyberSecurityLibraryManager
               adminToken={adminUser?.token ?? ""}
               setMessage={setMessage}
             />

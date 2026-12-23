@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { getDocumentViewerUrl } from "../utils/references";
 import { apiRequest } from "../lib/api";
 import IpAddressModal from "./IpAddressModal";
+import FootfallCounter from "./FootfallCounter";
 
 function Footer() {
   const [isIpModalOpen, setIsIpModalOpen] = useState(false);
-  const [softwareRepositoryUrl, setSoftwareRepositoryUrl] = useState("");
+  const [showSoftwareRepository, setShowSoftwareRepository] = useState(false);
   const closeIpModal = useCallback(() => setIsIpModalOpen(false), []);
   const itPolicyUrl = getDocumentViewerUrl(
     "/api/assets/r_bsweey0mFIn267NH",
@@ -18,11 +20,11 @@ function Footer() {
     apiRequest("/helpdesk-access")
       .then((response) => {
         if (isMounted && response?.allowed) {
-          setSoftwareRepositoryUrl(response.softwareRepositoryUrl ?? "");
+          setShowSoftwareRepository(true);
         }
       })
       .catch(() => {
-        if (isMounted) setSoftwareRepositoryUrl("");
+        if (isMounted) setShowSoftwareRepository(false);
       });
 
     return () => {
@@ -57,16 +59,14 @@ function Footer() {
                 Forms & Downloads
               </a>
             </li>
-            {softwareRepositoryUrl ? (
+            {showSoftwareRepository ? (
               <li>
-                <a
-                  href={softwareRepositoryUrl}
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  to="/repo"
                   className="inline-flex min-h-10 items-center transition hover:text-cyan-200"
                 >
                   Software Repository
-                </a>
+                </Link>
               </li>
             ) : null}
             <li>
@@ -138,6 +138,7 @@ function Footer() {
         </div>
       </div>
       <IpAddressModal isOpen={isIpModalOpen} onClose={closeIpModal} />
+      <FootfallCounter />
       <p
         aria-hidden="true"
         className="mx-auto mt-6 max-w-6xl px-4 font-mono text-[11px] tracking-[0.25em] text-blue-200/30 transition-colors duration-700 hover:text-cyan-200/70 sm:px-6"
