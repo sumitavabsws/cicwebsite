@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../lib/api";
+import { repoRouteFor } from "../lib/repoTree";
 import { getDocumentViewerUrl } from "../utils/references";
 import HelpdeskNetworkNotice from "./HelpdeskNetworkNotice";
 
@@ -972,13 +973,21 @@ function ServiceDocuments({ documents }) {
             document.assetName,
             document.fallbackUrl,
           );
+          // A swrepo link opens our /repo browser instead of the raw listing.
+          const repoRoute = repoRouteFor(href);
+          const LinkTag = repoRoute ? Link : "a";
+          const linkProps = repoRoute
+            ? { to: repoRoute }
+            : {
+                href: getDocumentViewerUrl(href, document.title),
+                target: "_blank",
+                rel: "noreferrer",
+              };
 
           return (
-            <a
+            <LinkTag
               key={document.title}
-              href={getDocumentViewerUrl(href, document.title)}
-              target="_blank"
-              rel="noreferrer"
+              {...linkProps}
               className="flex rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:border-cicBlue hover:bg-white"
             >
               <div className="mr-4 flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-blue-100 text-cicBlue">
@@ -992,8 +1001,12 @@ function ServiceDocuments({ documents }) {
                   </h3>
 
                   <span className="inline-flex items-center gap-1 text-sm font-semibold text-cicBlue">
-                    {document.kind ?? "Open PDF"}
-                    <ExternalLink className="h-4 w-4" />
+                    {repoRoute ? "Browse" : (document.kind ?? "Open PDF")}
+                    {repoRoute ? (
+                      <ArrowRight className="h-4 w-4" />
+                    ) : (
+                      <ExternalLink className="h-4 w-4" />
+                    )}
                   </span>
                 </div>
 
@@ -1003,7 +1016,7 @@ function ServiceDocuments({ documents }) {
                   </p>
                 ) : null}
               </div>
-            </a>
+            </LinkTag>
           );
         })}
       </div>
@@ -1232,7 +1245,7 @@ function ServiceDetailLayout({ service }) {
 
   if (!service) {
     return (
-      <div className="bg-white py-24">
+      <div className="bg-white py-10 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-[1640px] px-4 sm:px-6 2xl:px-10">
           <div className="max-w-3xl border-t border-slate-200 pt-8">
             <Link
@@ -1263,7 +1276,7 @@ function ServiceDetailLayout({ service }) {
   const usesSoftwareAccordion = service.slug === "software-support";
 
   return (
-    <div className="bg-white py-24">
+    <div className="bg-white py-10 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-[1640px] px-4 sm:px-6 2xl:px-10">
         <Link
           to="/services"
@@ -1279,7 +1292,7 @@ function ServiceDetailLayout({ service }) {
               {service.eyebrow}
             </p>
 
-            <h1 className="mb-4 text-4xl font-black text-slate-900 md:text-5xl">
+            <h1 className="mb-4 text-3xl font-black sm:text-4xl text-slate-900 md:text-5xl">
               {service.title}
             </h1>
 

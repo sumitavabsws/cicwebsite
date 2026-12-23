@@ -106,11 +106,19 @@ function TopBar() {
   const getLinkHref = (link) => {
     if (link.featured) return helpdeskAccess?.ticketUrl ?? "#";
     if (link.guide) return helpdeskAccess?.guideUrl ?? "#";
-    if (link.internalRepository) {
-      return helpdeskAccess?.softwareRepositoryUrl ?? "#";
-    }
     return link.href;
   };
+
+  // The software repository opens our own /repo page in this tab; the rest open new tabs.
+  const linkProps = (link) =>
+    link.internalRepository
+      ? { as: Link, to: "/repo" }
+      : {
+          as: "a",
+          href: getLinkHref(link),
+          target: "_blank",
+          rel: "noreferrer",
+        };
 
   const handleHelpdeskClick = (event, link) => {
     if (!link.featured) return;
@@ -156,29 +164,30 @@ function TopBar() {
   return (
     <div className="border-b border-white/10 bg-slate-950 text-sm text-white">
       <div className="mx-auto flex min-h-[42px] max-w-[1640px] items-center justify-end gap-x-2 px-3 py-1 text-xs sm:gap-x-3 sm:px-6 sm:text-sm lg:pr-2 2xl:px-10 2xl:pr-6">
-        {visiblePrimaryLinks.map((link) => (
-          <a
-            key={link.label}
-            href={getLinkHref(link)}
-            target="_blank"
-            rel="noreferrer"
-            onClick={(event) => handleHelpdeskClick(event, link)}
-            className={
-              link.featured
-                ? "group hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-cyan-300/55 bg-cyan-300/10 px-3 py-1 font-semibold text-cyan-100 shadow-[0_0_14px_rgba(34,211,238,0.35)] transition hover:border-cyan-200/80 hover:bg-cyan-300/20 hover:text-white hover:shadow-[0_0_22px_rgba(34,211,238,0.58)] xl:inline-flex"
-                : link.guide
-                  ? "group hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 px-2.5 py-1 text-blue-100/85 transition hover:border-cyan-300/60 hover:bg-white/5 hover:text-cyan-100 xl:inline-flex"
-                  : "hidden whitespace-nowrap transition hover:text-cyan-200 xl:inline"
-            }
-          >
-            {link.featured ? (
-              <TicketCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : link.guide ? (
-              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : null}
-            {link.label}
-          </a>
-        ))}
+        {visiblePrimaryLinks.map((link) => {
+          const { as: LinkTag, ...props } = linkProps(link);
+          return (
+            <LinkTag
+              key={link.label}
+              {...props}
+              onClick={(event) => handleHelpdeskClick(event, link)}
+              className={
+                link.featured
+                  ? "group hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-cyan-300/55 bg-cyan-300/10 px-3 py-1 font-semibold text-cyan-100 shadow-[0_0_14px_rgba(34,211,238,0.35)] transition hover:border-cyan-200/80 hover:bg-cyan-300/20 hover:text-white hover:shadow-[0_0_22px_rgba(34,211,238,0.58)] xl:inline-flex"
+                  : link.guide
+                    ? "group hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 px-2.5 py-1 text-blue-100/85 transition hover:border-cyan-300/60 hover:bg-white/5 hover:text-cyan-100 xl:inline-flex"
+                    : "hidden whitespace-nowrap transition hover:text-cyan-200 xl:inline"
+              }
+            >
+              {link.featured ? (
+                <TicketCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : link.guide ? (
+                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : null}
+              {link.label}
+            </LinkTag>
+          );
+        })}
 
         {showAdminLink ? (
           <a
@@ -209,26 +218,27 @@ function TopBar() {
 
           {isMoreOpen ? (
             <div className="absolute right-0 top-[calc(100%+0.5rem)] z-50 max-h-[calc(100dvh-4rem)] w-[min(18rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-2 text-slate-700 shadow-xl sm:w-72">
-              {moreLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={getLinkHref(link)}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={(event) => {
-                    setIsMoreOpen(false);
-                    handleHelpdeskClick(event, link);
-                  }}
-                  className={`${visiblePrimaryLinks.includes(link) ? "xl:hidden" : ""} ${link.featured ? "flex items-center gap-2 border border-cyan-100 bg-cyan-50 font-semibold text-cicBlue hover:border-cyan-200 hover:bg-cyan-100/70" : link.guide ? "flex items-center gap-2 font-medium text-cicBlue hover:bg-blue-50" : "block hover:bg-slate-50 hover:text-cicBlue"} rounded-xl px-4 py-3 text-sm transition`}
-                >
-                  {link.featured ? (
-                    <TicketCheck className="h-4 w-4" aria-hidden="true" />
-                  ) : link.guide ? (
-                    <BookOpen className="h-4 w-4" aria-hidden="true" />
-                  ) : null}
-                  {link.label}
-                </a>
-              ))}
+              {moreLinks.map((link) => {
+                const { as: LinkTag, ...props } = linkProps(link);
+                return (
+                  <LinkTag
+                    key={link.label}
+                    {...props}
+                    onClick={(event) => {
+                      setIsMoreOpen(false);
+                      handleHelpdeskClick(event, link);
+                    }}
+                    className={`${visiblePrimaryLinks.includes(link) ? "xl:hidden" : ""} ${link.featured ? "flex items-center gap-2 border border-cyan-100 bg-cyan-50 font-semibold text-cicBlue hover:border-cyan-200 hover:bg-cyan-100/70" : link.guide ? "flex items-center gap-2 font-medium text-cicBlue hover:bg-blue-50" : "block hover:bg-slate-50 hover:text-cicBlue"} rounded-xl px-4 py-3 text-sm transition`}
+                  >
+                    {link.featured ? (
+                      <TicketCheck className="h-4 w-4" aria-hidden="true" />
+                    ) : link.guide ? (
+                      <BookOpen className="h-4 w-4" aria-hidden="true" />
+                    ) : null}
+                    {link.label}
+                  </LinkTag>
+                );
+              })}
 
               <button
                 type="button"

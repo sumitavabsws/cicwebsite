@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ChevronDown,
   ChevronRight,
@@ -19,6 +19,37 @@ import {
 } from "lucide-react";
 import ServiceDetailLayout from "./ServiceDetailLayout";
 import { apiRequest } from "../lib/api";
+import { useSiteContent } from "../context/SiteContentContext";
+
+function removeDocumentReferences(value, key, urls) {
+  if (Array.isArray(value)) {
+    return value
+      .map((item) => removeDocumentReferences(item, key, urls))
+      .filter((item) => item !== null);
+  }
+  if (value && typeof value === "object") {
+    if (
+      value.resourceKey === key ||
+      urls.includes(value.url) ||
+      urls.includes(value.href)
+    )
+      return null;
+    const cleaned = Object.fromEntries(
+      Object.entries(value).map(([name, item]) => [
+        name,
+        removeDocumentReferences(item, key, urls),
+      ]),
+    );
+    if (
+      value.references?.length &&
+      !cleaned.references?.length &&
+      !cleaned.children?.length
+    )
+      return null;
+    return cleaned;
+  }
+  return typeof value === "string" && urls.includes(value) ? "" : value;
+}
 
 const SOFTWARE_SECTION_TITLE = "Supported Software Families";
 const ACCEPTED_RESOURCE_TYPES =
@@ -527,11 +558,17 @@ export default function SoftwareManager({
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [previewing, setPreviewing] = useState(false);
+  const { applyContent, teams } = useSiteContent();
+  const preserveDraft = useRef(false);
   const [draggedNodeId, setDraggedNodeId] = useState("");
   const [dragOverId, setDragOverId] = useState("");
   const [dragPosition, setDragPosition] = useState("inside");
 
   useEffect(() => {
+    if (preserveDraft.current) {
+      preserveDraft.current = false;
+      return;
+    }
     setDraft(prepareService(sourceService));
   }, [sourceService]);
 
@@ -739,6 +776,42 @@ export default function SoftwareManager({
       setMessage({
         type: "success",
         text: `The managed file was replaced. Its public URL is unchanged and it is now version ${updated.version}.`,
+      });
+    } catch (error) {
+      setMessage({ type: "error", text: error.message });
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const deleteDocument = async (resource) => {
+    if (
+      !window.confirm(
+        `Permanently delete "${resource.displayName}"? This immediately removes the file and all its references from saved site content and reset data. This cannot be undone.`,
+      )
+    )
+      return;
+    setUploading(true);
+    try {
+      const result = await apiRequest(
+        `/admin/resources/${encodeURIComponent(resource.key)}`,
+        {
+          method: "DELETE",
+          token: adminToken,
+        },
+      );
+      preserveDraft.current = true;
+      applyContent({ ...result.content, teams });
+      setDraft((current) =>
+        removeDocumentReferences(current, resource.key, result.urls),
+      );
+      setResources((items) =>
+        items.filter((item) => item.key !== resource.key),
+      );
+      setSelectedResourceKey("");
+      setMessage({
+        type: "success",
+        text: "Document deleted and its references removed. Other unsaved catalogue edits are preserved.",
       });
     } catch (error) {
       setMessage({ type: "error", text: error.message });
@@ -1470,6 +1543,21 @@ export default function SoftwareManager({
                                 {managedResource.displayName} · version{" "}
                                 {managedResource.version}
                               </span>
+                              {managedResource.key.startsWith(
+                                "resources.softwaresupport.",
+                              ) ? (
+                                <button
+                                  type="button"
+                                  disabled={uploading || saving}
+                                  onClick={() =>
+                                    deleteDocument(managedResource)
+                                  }
+                                  className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50 disabled:opacity-50"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" /> Delete
+                                  document
+                                </button>
+                              ) : null}
                               <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700">
                                 <Save className="h-3.5 w-3.5" /> Replace file
                                 <input

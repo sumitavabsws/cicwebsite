@@ -480,6 +480,7 @@ export function SiteContentProvider({ children }) {
         resetContent,
         resetTeams,
         refreshContent,
+        applyContent,
         loading,
         error,
       }}

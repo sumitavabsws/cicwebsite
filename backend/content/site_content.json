@@ -1,6 +1,182 @@
 {
   "notices": [
     {
+      "id": "notice-1796212649471-c93bra",
+      "title": "Adobe Software Licenses Available Through CIC",
+      "date": "01-12-2026",
+      "description": "Dear Colleagues,\n\nWe are pleased to inform you that the following Adobe software licenses are now available through the Computer and Informatics Centre (CIC):\n\n\u2022 **Adobe Creative Cloud Pro Plus for Higher Education:** 35 licenses (only for faculty and staff members)\n\u2022 **Adobe Acrobat Studio for Education:** 800 licenses\n\n**How to request a license**\n\nFaculty and staff members who need any of the above licenses may raise a General Ticket on the CIC Ticketing Portal, mentioning the software required.\n\nFaculty members who need Adobe Acrobat Studio licenses for their Postdoctoral Fellows (PDFs) and Research Scholars may also raise a General Ticket, mentioning the Institute email IDs of these individuals.\n\nInstructions for raising a ticket are available here: [https://cic.iitkgp.ac.in/document?url=%2Fapi%2Fassets%2Fr_ElXcA7HSIPlRoSER&title=Helpdesk+End+User+Guide](https://cic.iitkgp.ac.in/document?url=%2Fapi%2Fassets%2Fr_ElXcA7HSIPlRoSER&title=Helpdesk+End+User+Guide)\n\n**Please note:**\n\n\u2022 Licenses will be allocated on a first come, first served basis, subject to availability, and may be for a limited time period. \n\u2022 Licenses will be assigned only to Institute email IDs, not to personal email IDs.\n\u2022 The current licenses are valid till 26 September 2027. Availability of licenses after this date will depend on the Institute's procurement process and availability of funds.\n\nWe encourage all members to make good use of these software resources for their academic, research and administrative work.\n\nBest regards,\nSandip Chakraborty\nChairperson, Center for Digital Infrastructure, Communications, and Technology (CDICT), and \nProfessor, Department of Computer Science and Engineering, \nIndian Institute of Technology Kharagpur,\nKharagpur 721302 India,",
+      "reference": {
+        "type": "pdf",
+        "url": "",
+        "label": "Open reference"
+      },
+      "attachment": {
+        "type": "pdf",
+        "url": "",
+        "label": "View attached PDF"
+      }
+    },
+    {
+      "id": "notice-1796133304188-8mwz50",
+      "title": "NEW SOFTWARE AVAILABLE",
+      "date": "01-12-2026",
+      "description": "**Mathematica** for Linux is now available for download from swrepo.iitkgp.ac.in and installation document is available in SERVICES --> Softwares --> Mathematica. Please use 10.3.100.62 for license server.",
+      "reference": {
+        "type": "pdf",
+        "url": "",
+        "label": "Open reference"
+      },
+      "attachment": {
+        "type": "pdf",
+        "url": "",
+        "label": "View attached PDF"
+      }
+    },
+    {
+      "id": "notice-1796106294896-t4c2ov",
+      "title": "NEW SOFTWARE AVAILABLE",
+      "date": "30-11-2026",
+      "description": "**Stata MP 19.2 for Linux** is available for download from **swrepo.iitkgp.ac.in**. Please raise a ticket in CIC Helpdesk from cic.iitkgp.ac.in, to get **Serial number**, **Code** and **Authorization**. Please check Softwares in Services for installation document.",
+      "reference": {
+        "type": "pdf",
+        "url": "",
+        "label": "Open reference"
+      },
+      "attachment": {
+        "type": "pdf",
+        "url": "",
+        "label": "View attached PDF"
+      }
+    },
+    {
+      "id": "notice-1795243637395-d5w0y6",
+      "title": "Re: Live Streaming of the Hon\u2019ble Prime Minister\u2019s Address during Platinum Jubilee Celebration of IIT Kharagpur on 21st November 2026",
+      "date": "20-11-2026",
+      "description": "Dear Colleagues, \n\nOne correction \u2014 as per the security advisory, those who have a close proximity pass to enter Netaji Auditorium, should take the seat on or before 8:00 am, as per the security advisory from the Registrar. Sorry for the confusion. \n\nBest regards,\nSandip Chakraborty\nChairperson, Center for Digital Infrastructure, Communications, and Technology (CDICT), and \nProfessor, Department of Computer Science and Engineering, \nIndian Institute of Technology Kharagpur,\nKharagpur 721302 India",
+      "reference": {
+        "type": "pdf",
+        "url": "",
+        "label": "Open reference"
+      },
+      "attachment": {
+        "type": "pdf",
+        "url": "",
+        "label": "View attached PDF"
+      }
+    },
+    {
+      "id": "notice-1795243418075-elg0yg",
+      "title": "Live Streaming of the Hon\u2019ble Prime Minister\u2019s Address during Platinum Jubilee Celebration of IIT Kharagpur on 21st November 2026",
+      "date": "20-11-2026",
+      "description": "Dear Colleagues,\n\nThe **Hon\u2019ble Prime Minister** will address the Institute at **Netaji Auditorium** as part of the celebration of **75 years of IIT Kharagpur**.\n\nThose who do not have a close proximity pass to attend the event at Netaji Auditorium can watch the address live from 10:00 am using the following link:\n\nLive streaming link: https://www.youtube.com/live/LhBzdO2bxk4?si=bRv0lBL6i384ivqd \n\nThose who have a close proximity pass are requested to take their seats at Netaji Auditorium by 9:00 am at the latest. The security guidelines shared by the Registrar are also attached for your reference.\n\nBest regards,\nSandip Chakraborty\nChairperson, Center for Digital Infrastructure, Communications, and Technology (CDICT), and \nProfessor, Department of Computer Science and Engineering, \nIndian Institute of Technology Kharagpur,\nKharagpur 721302 India",
+      "reference": {
+        "type": "pdf",
+        "url": "",
+        "label": "Open reference"
+      },
+      "attachment": {
+        "type": "pdf",
+        "url": "/api/assets/r_3ff3a5d49dfa4a819de70fb6",
+        "label": "View attached PDF"
+      }
+    },
+    {
+      "id": "notice-1794554316511-qiphrn",
+      "title": "Advisory: Microsoft 365 Global Service Disruption",
+      "date": "13-11-2026",
+      "description": "Dear All,\n\nMicrosoft is currently facing a global service disruption affecting several Microsoft 365 services, including Outlook, Microsoft Teams (including Teams Assignments), SharePoint Online, OneDrive and other Microsoft 365 applications. Users of IIT Kharagpur are also affected.\n\nAs per Microsoft\u2019s official Service Health advisory, users may face intermittent connectivity issues, difficulty in accessing some services, delays in email delivery, or temporary unavailability of certain features.\n\nIncident details:\n\nMicrosoft Incident ID: MO1550821\nStart time: 12 November 2026, 11:56 PM IST\nCurrent status: Service degradation (as of 13 November 2026, 10:26 AM IST)\nThis issue is on Microsoft\u2019s side and is not related to the institute network. Services will be restored once Microsoft resolves the problem.\n\nUsers are advised to:\n\nKeep a local copy of any important work before uploading or submitting it through Microsoft 365 applications.\nAvoid sending the same email or uploading the same file repeatedly, as delayed items may get delivered later.\nFaculty members using MS Teams Assignments may consider extending deadlines or using an alternative mode of submission for the time being.\nBe cautious of phishing emails or messages that claim to fix the Microsoft outage or ask for your login details. CIC will never ask for your password.\nUsers may check the Microsoft Service Health page (https://status.cloud.microsoft/) for the latest updates. CIC is closely monitoring the situation and will inform you once services are restored. If any issue continues after the restoration, please raise a ticket with the CIC Helpdesk.\n\nWe regret the inconvenience and request your patience.\n\nBest regards,\nSandip Chakraborty\nChairperson, Center for Digital Infrastructure, Communications, and Technology (CDICT), and \nProfessor, Department of Computer Science and Engineering, \nIndian Institute of Technology Kharagpur,\nKharagpur 721302 India",
+      "reference": {
+        "type": "pdf",
+        "url": "",
+        "label": "Open reference"
+      },
+      "attachment": {
+        "type": "pdf",
+        "url": "",
+        "label": "View attached PDF"
+      }
+    },
+    {
+      "id": "notice-1793716286158-60m8hi",
+      "title": "Microsoft Office 365 A3 now available: Please use it for your regular office work",
+      "date": "03-11-2026",
+      "description": "Dear Faculty Members and Staff,\n\nI am happy to inform you that the Institute has procured **Microsoft Office 365** licences, along with **1,000 TB** of cloud storage, under a one-year subscription. All faculty members and staff are encouraged to actively use Office 365 for their regular office work.\n\nWhat you can use\n\n1.\u2060 \u2060Desktop and web versions of Word, Excel, PowerPoint, Outlook and OneNote, which can be installed on your office devices.\n2.\u2060 \u2060OneDrive for storing, syncing and sharing your files securely, accessible from anywhere.\n3.\u2060 \u2060Microsoft Teams for meetings, chat and collaboration with colleagues.\n4.\u2060 \u2060SharePoint and Microsoft Forms for shared departmental documents, surveys and feedback forms.\n\nUsing these tools for official work will help us keep Institute documents in a secure, Institute-managed environment, make collaboration easier, and reduce dependence on personal storage and third-party platforms.\n\nHow to access\n\nPlease visit https://www.office.com and sign in using your IIT Kharagpur email address and its password. From there, you can use the web apps directly.\n\nDefault storage quota\n\n1.\u2060 \u2060Permanent Institute employees: 200 GB per user\n2.\u2060 \u2060Temporary staff, project employees, PDFs and students: 20 GB per user\n3.\u2060 \u2060Higher authorities and designation-based email accounts: up to 500 GB per account\n\nPlease note that this facility has been subscribed for one year. Subsequent renewal will be taken up based on the approval of the competent authority of the Institute.\n\nNeed help?\n\nIf you face any difficulty in accessing or using Office 365, please raise a ticket at the CIC Helpdesk: https://cichelpdesk.iitkgp.ac.in/login. The CIC team will be happy to assist you.\n\nI request all of you to make the best use of this facility. \n\nWith regards,\nSandip Chakraborty\nChairperson, Center for Digital Infrastructure, Communications, and Technology (CDICT), and \nProfessor, Department of Computer Science and Engineering, \nIndian Institute of Technology Kharagpur,\nKharagpur 721302 India,",
+      "reference": {
+        "type": "pdf",
+        "url": "",
+        "label": "Open reference"
+      },
+      "attachment": {
+        "type": "pdf",
+        "url": "",
+        "label": "View attached PDF"
+      }
+    },
+    {
+      "id": "notice-1793715946359-j78enl",
+      "title": "COMSOL Simulation Summit at IIT Kharagpur",
+      "date": "02-11-2026",
+      "description": "Respected Sir,\n \nGreetings from **COMSOL Multiphysics\u00ae**.\n\n \nWe are organizing a Two-Day **COMSOL Simulation Summit** at IIT Kharagpur on 3rd and 4th November 2026, covering Battery & Thermal Management, Additive Manufacturing, Biomedical & Microfluidics, Semiconductor, MEMS, RF, and Photonics through technical presentations, demonstrations, and hands-on sessions. Please find the detailed agenda attached for your reference.\n\n \nTo provide participants with practical exposure during and beyond the sessions, we have also provided registered students and researchers with a free 14-day trial of COMSOL Multiphysics\u00ae, including access to the modules required for the hands-on exercises.\n\n \nAs part of our visit to IIT Kharagpur, we would be grateful for an opportunity to meet you briefly at your convenience. We would like to share an overview of our ongoing engagement with the institute and discuss how COMSOL can further support multidisciplinary research, teaching, and simulation activities at IIT Kharagpur.\n\n \nKindly let us know if you could spare a few minutes for a meeting on 3rd or 4th November, and we would be happy to coordinate as per your availability.\n\n \nWe look forward to the opportunity to meet you.\n\n \nThanks & Regards,\nPrasann Shukla\nSr. Technical Sales Engineer\nCOMSOL Multiphysics Pvt. Ltd.\nNo.46, 3rd Floor, Phoenix Pinnacle\nUlsoor Road, Bengaluru 560042\nEmail: prasann.shukla@comsol.com",
+      "reference": {
+        "type": "pdf",
+        "url": "",
+        "label": "Open reference"
+      },
+      "attachment": {
+        "type": "pdf",
+        "url": "/api/assets/r_84c97bacf8b2d0f6c96b944d",
+        "label": "View attached PDF"
+      }
+    },
+    {
+      "id": "notice-1793598320950-k7vv16",
+      "title": "Thank you for participating in the Workshop on the DPDP Act and Rules",
+      "date": "31-10-2026",
+      "description": "Dear All,\n\nOn behalf of the DPO Office and SETU, we sincerely thank you for attending the Workshop on Digital Personal Data Protection (DPDP) Act and Rules on 29 October 2026, and for making it a success. The sessions were highly engaging and interactive, and we greatly appreciate your enthusiastic participation and the valuable discussions.\n\nWe hope that the workshop and the materials shared with you will help us collectively identify and develop the functional, organisational and technical controls required for the Institute's compliance with the Digital Personal Data Protection (DPDP) Act, 2023 and the DPDP Rules, 2025.\n\nThe Institute will also bring out the necessary data handling and data protection policies in due course. In the meantime, we request you to keep the requirements of the DPDP Act and Rules in mind whenever you collect, store, use or share personal data in your department or unit.\n\nIf you have any doubts or questions regarding the implementation of the DPDP requirements in your area of work, please feel free to reach out to the DPO Office at dpo@iitkgp.ac.in. \n\nWe look forward to your continued cooperation in taking this important initiative forward. Thank you once again for your active participation.\n--\nSandip Chakraborty,\nData Protection Officer (DPO), and \nHead, Computer and Informatics Center (CIC),\nProfessor, Department of Computer Science and Engineering, \nIndian Institute of Technology Kharagpur,\nKharagpur 721302 India,",
+      "reference": {
+        "type": "pdf",
+        "url": "",
+        "label": "Open reference"
+      },
+      "attachment": {
+        "type": "pdf",
+        "url": "",
+        "label": "View attached PDF"
+      }
+    },
+    {
+      "id": "notice-1793079835147-hufm4p",
+      "title": "Scheduled Maintenance: Residential Network Downtime on 29 October 2026 (4:30 PM to 5:30 PM)",
+      "date": "26-10-2026",
+      "description": "Dear Campus Residents,\n\nThe Computer and Informatics Centre (CIC) will carry out a scheduled network maintenance activity to upgrade the backend of the residential GPON network. This upgrade will improve the reliability, redundancy and overall availability of the network.\n\nScheduled Downtime\n\n\u2022 Date: **Thursday, 29 October 2026**\n\u2022 Time: **4:30 PM to 5:30 PM (1 hour)**\n\u2022 Affected Service: **Residential GPON network connectivity**\n\nDuring this period, network and Internet connectivity in residential areas may be temporarily disrupted. CIC will make every effort to complete the work within the scheduled window and restore normal services at the earliest.\n\nWe regret the inconvenience and request your kind cooperation during this essential maintenance activity.\n\nRegards,\nCIC Network Support Team",
+      "reference": {
+        "type": "pdf",
+        "url": "",
+        "label": "Open reference"
+      },
+      "attachment": {
+        "type": "pdf",
+        "url": "",
+        "label": "View attached PDF"
+      }
+    },
+    {
+      "id": "notice-1793078880274-p8z6r5",
+      "title": "NEW SOFTWARE AVAILABLE",
+      "date": "27-10-2026",
+      "description": "**COMSOL Multiphysics** for Windows is available now along with the installation document. Installation document for Mac and Linux will be uploaded soon.",
+      "reference": {
+        "type": "pdf",
+        "url": "",
+        "label": "Open reference"
+      },
+      "attachment": {
+        "type": "pdf",
+        "url": "",
+        "label": "View attached PDF"
+      }
+    },
+    {
       "id": "notice-1792133142377-2smtl3",
       "title": "Notification of the Institute IT Security Policy",
       "date": "16-10-2026",
@@ -1268,6 +1444,44 @@
               ]
             },
             {
+              "id": "software-item-1792991151690-zmzq5k",
+              "text": "COMSOL Multiphysics",
+              "status": "published",
+              "moreText": "4 CKL and 8 FNL (for HPC) Licenses",
+              "children": [
+                {
+                  "id": "software-item-1793717315939-ww9ocg",
+                  "text": "COMSOL Mac Installation",
+                  "status": "published",
+                  "references": [
+                    {
+                      "id": "software-reference-1793717315939-t2phxp",
+                      "label": "Open COMSOL INSTALLATION IN MAC",
+                      "url": "/api/assets/r_8b6c8f1fa1282e692b4cdd98",
+                      "type": "pdf",
+                      "inline": false,
+                      "resourceKey": "resources.softwaresupport.managed.software.5a1b3cd84f954f0397a7ea71d718f7fe"
+                    }
+                  ]
+                },
+                {
+                  "id": "software-item-1792994576735-5xfufo",
+                  "text": "COMSOL Windows Installation",
+                  "status": "published",
+                  "references": [
+                    {
+                      "id": "software-reference-1792994576735-0ot1zm",
+                      "label": "Open COMSOL Windows Installation",
+                      "url": "/api/assets/r_6a748021858ba14320c42712",
+                      "type": "pdf",
+                      "inline": false,
+                      "resourceKey": "resources.softwaresupport.managed.software.2f867944e1af4789a343a672faa97a75"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "id": "software-item-1789049458637-s7y7cw",
               "text": "CST Studio",
               "status": "published",
@@ -1344,6 +1558,31 @@
                           "resourceKey": ""
                         }
                       ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "software-item-1796133004068-w5m6dl",
+              "text": "Mathematica",
+              "status": "published",
+              "version": "15.0.1",
+              "platform": "Multiple",
+              "children": [
+                {
+                  "id": "software-item-1796133098240-y5vvtg",
+                  "text": "Mathematica15 Ubuntu Installation Guide",
+                  "status": "published",
+                  "platform": "Linux",
+                  "references": [
+                    {
+                      "id": "software-reference-1796133098240-8shmr5",
+                      "label": "Open Mathematica15_Ubuntu_Installation_Guide",
+                      "url": "/api/assets/r_62a666197bd14a35763d1d7f",
+                      "type": "pdf",
+                      "inline": false,
+                      "resourceKey": "resources.softwaresupport.managed.software.630c4eb39a794c8eb1d292ad7766b483"
                     }
                   ]
                 }
@@ -1786,6 +2025,44 @@
                           "resourceKey": "resources.softwaresupport.managed.software.ea773690ab3c45edbfa5c5eb180dd291"
                         }
                       ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "software-item-1796105081352-2yirqy",
+              "text": "Stata MP",
+              "status": "published",
+              "version": "19.2",
+              "children": [
+                {
+                  "id": "software-item-1796105249710-si0rgx",
+                  "text": "StataNow19 Ubuntu Installation Guide",
+                  "status": "published",
+                  "references": [
+                    {
+                      "id": "software-reference-1796105249710-xa1lv1",
+                      "label": "Open StataNow19_Ubuntu_Installation_Guide",
+                      "url": "/api/assets/r_839b2362fcaea163a4b3c96a",
+                      "type": "pdf",
+                      "inline": false,
+                      "resourceKey": "resources.softwaresupport.managed.software.3b800dee57c44730931bb4a6b457751c"
+                    }
+                  ]
+                },
+                {
+                  "id": "software-item-1796822015093-7ttret",
+                  "text": "StataNow19 Windows Installation Guide",
+                  "status": "published",
+                  "references": [
+                    {
+                      "id": "software-reference-1796822015093-ju3rzf",
+                      "label": "Open StataNow19_Windows_Installation_Guide",
+                      "url": "/api/assets/r_dd2cfae2ce9e766433a89dcc",
+                      "type": "pdf",
+                      "inline": false,
+                      "resourceKey": "resources.softwaresupport.managed.software.6bccf4ab8b534a92aeb4ef9db4da01ca"
                     }
                   ]
                 }

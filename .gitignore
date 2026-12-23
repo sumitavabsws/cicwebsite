@@ -4,6 +4,8 @@ __pycache__/
 backend/log.txt
 backend/log.txt.*
 backend/.env
+backend/content/footfall.sqlite3*
+backend/data/
 
 # Local dependency environments
 .venv/

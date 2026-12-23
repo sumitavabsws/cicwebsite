@@ -428,7 +428,7 @@ function FirewallSecurityContent() {
               Firewall and Security Systems
             </p>
 
-            <h2 className="mt-4 text-4xl font-black leading-tight text-slate-950 md:text-5xl">
+            <h2 className="mt-4 text-3xl font-black sm:text-4xl leading-tight text-slate-950 md:text-5xl">
               Campus Network Security: Next-Generation Firewall Deployment
             </h2>
 
@@ -538,7 +538,7 @@ function PcLabsContent({ bannerIndex }) {
                 PC Labs
               </p>
 
-              <h2 className="mt-4 text-4xl font-black leading-tight text-slate-950 md:text-5xl">
+              <h2 className="mt-4 text-3xl font-black sm:text-4xl leading-tight text-slate-950 md:text-5xl">
                 CIC PC Labs
               </h2>
 
@@ -738,7 +738,7 @@ function SupportHelpdeskContent() {
               Support and Helpdesk
             </p>
 
-            <h2 className="mt-4 text-4xl font-black leading-tight text-slate-950 md:text-5xl">
+            <h2 className="mt-4 text-3xl font-black sm:text-4xl leading-tight text-slate-950 md:text-5xl">
               Campus Network Helpdesk: Support &amp; Operations
             </h2>
 
@@ -933,7 +933,7 @@ function NknRoomsContent() {
               NKN Rooms
             </p>
 
-            <h2 className="mt-4 text-4xl font-black leading-tight text-slate-950 md:text-5xl">
+            <h2 className="mt-4 text-3xl font-black sm:text-4xl leading-tight text-slate-950 md:text-5xl">
               Empowering Global Education: NKN Virtual Classrooms at IIT
               Kharagpur
             </h2>
@@ -1045,7 +1045,7 @@ function SmartRackPowerContent() {
               Smart Rack, Power &amp; AC Systems
             </p>
 
-            <h2 className="mt-4 text-4xl font-black leading-tight text-slate-950 md:text-5xl">
+            <h2 className="mt-4 text-3xl font-black sm:text-4xl leading-tight text-slate-950 md:text-5xl">
               Integrated Intelligent Micro Data Centre
             </h2>
 
@@ -1294,7 +1294,7 @@ function Infrastructure() {
 
                     <motion.h1
                       layoutId="infrastructure-page-title"
-                      className="mt-4 text-4xl font-black leading-tight text-white md:text-5xl"
+                      className="mt-4 text-3xl font-black sm:text-4xl leading-tight text-white md:text-5xl"
                     >
                       CIC Infrastructure
                     </motion.h1>
@@ -1425,7 +1425,7 @@ function Infrastructure() {
                           Network
                         </p>
 
-                        <h2 className="mt-4 text-4xl font-black leading-tight text-slate-950 md:text-5xl">
+                        <h2 className="mt-4 text-3xl font-black sm:text-4xl leading-tight text-slate-950 md:text-5xl">
                           IIT Kharagpur Network Infrastructure
                         </h2>
 
@@ -1677,7 +1677,7 @@ function Infrastructure() {
                       {activeSectionData.name}
                     </p>
 
-                    <h2 className="mt-4 text-4xl font-black leading-tight text-slate-950 md:text-5xl">
+                    <h2 className="mt-4 text-3xl font-black sm:text-4xl leading-tight text-slate-950 md:text-5xl">
                       {activeSectionData.name}
                     </h2>
 

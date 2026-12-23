@@ -53,11 +53,11 @@ function Hero({ compact = false }) {
     ? "relative isolate flex min-h-0 flex-1 overflow-hidden"
     : "relative isolate min-h-[70vh] overflow-hidden";
   const contentClassName = compact
-    ? "relative mx-auto grid min-h-0 w-full max-w-[1640px] items-center gap-8 px-4 py-8 sm:px-6 2xl:px-10 lg:grid-cols-[1.18fr_0.82fr]"
+    ? "relative mx-auto grid min-h-0 w-full max-w-[1640px] items-center gap-8 px-4 pb-20 pt-8 sm:px-6 sm:py-8 2xl:px-10 lg:grid-cols-[1.18fr_0.82fr]"
     : "relative mx-auto grid min-h-[70vh] max-w-[1640px] items-end gap-12 px-4 py-24 sm:px-6 2xl:px-10 lg:grid-cols-[1.18fr_0.82fr]";
   const headingClassName = compact
-    ? "mb-4 text-4xl font-black leading-tight text-blue-50 drop-shadow-[0_8px_24px_rgba(15,23,42,0.5)] md:text-5xl xl:text-6xl"
-    : "mb-6 text-5xl font-black leading-tight text-blue-50 drop-shadow-[0_8px_24px_rgba(15,23,42,0.5)] md:text-6xl xl:text-7xl";
+    ? "mb-4 text-3xl font-black sm:text-4xl leading-tight text-blue-50 drop-shadow-[0_8px_24px_rgba(15,23,42,0.5)] md:text-5xl xl:text-6xl"
+    : "mb-6 text-3xl font-black sm:text-5xl leading-tight text-blue-50 drop-shadow-[0_8px_24px_rgba(15,23,42,0.5)] md:text-6xl xl:text-7xl";
   const focusItemClassName = compact
     ? "border-b border-white/10 pb-3 last:border-b-0 last:pb-0"
     : "border-b border-white/10 pb-5 last:border-b-0 last:pb-0";

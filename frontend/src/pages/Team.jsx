@@ -86,7 +86,7 @@ function Team() {
   const visibleFormerMembers = filterMembers(formerMembers);
 
   return (
-    <div className="bg-white py-24">
+    <div className="bg-white py-10 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-[1640px] px-4 sm:px-6 2xl:px-10">
         <section className="mb-10">
           <label className="relative block max-w-xl">

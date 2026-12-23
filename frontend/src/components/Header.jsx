@@ -8,7 +8,7 @@ import Navbar from "./Navbar";
 const iitKgpLogoSrc = "/api/assets/r_P22Z1RYKTqdTnAzU";
 const iitKgp75LogoSrc = "/api/assets/r_GV7CfpaG35K0XdH";
 
-function HeaderLogo({ src, alt, fallback }) {
+function HeaderLogo({ src, alt, fallback, compactHidden = false }) {
   const [hasLogo, setHasLogo] = useState(true);
 
   if (hasLogo) {
@@ -17,13 +17,13 @@ function HeaderLogo({ src, alt, fallback }) {
         src={src}
         alt={alt}
         onError={() => setHasLogo(false)}
-        className="h-10 w-10 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1 shadow-sm sm:h-14 sm:w-14 xl:h-20 xl:w-20 xl:rounded-xl xl:p-1.5"
+        className={`${compactHidden ? "hidden sm:block" : "block"} h-10 w-10 shrink-0 rounded-lg border border-slate-200 bg-white object-contain p-1 shadow-sm sm:h-14 sm:w-14 xl:h-20 xl:w-20 xl:rounded-xl xl:p-1.5`}
       />
     );
   }
 
   return (
-    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-blue-900 text-xs font-bold text-white shadow-sm sm:h-14 sm:w-14 xl:h-20 xl:w-20 xl:rounded-xl xl:text-sm">
+    <div className={`${compactHidden ? "hidden sm:flex" : "flex"} h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-blue-900 text-xs font-bold text-white shadow-sm sm:h-14 sm:w-14 xl:h-20 xl:w-20 xl:rounded-xl xl:text-sm`}>
       {fallback}
     </div>
   );
@@ -64,6 +64,7 @@ function Header() {
               src={iitKgp75LogoSrc}
               alt="IIT Kharagpur 75 years logo"
               fallback="75"
+              compactHidden
             />
           </Link>
 
@@ -91,7 +92,7 @@ function Header() {
           {isMobileMenuOpen ? (
             <div
               id="mobile-site-navigation"
-              className="absolute inset-x-0 top-full max-h-[calc(100vh-122px)] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 shadow-xl xl:hidden"
+              className="absolute inset-x-0 top-full max-h-[calc(100dvh-122px)] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 shadow-xl xl:hidden"
             >
               <Navbar mobile onNavigate={() => setIsMobileMenuOpen(false)} />
             </div>

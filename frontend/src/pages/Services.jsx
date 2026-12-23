@@ -2,14 +2,14 @@ import ServicesGrid from "../components/ServicesGrid";
 
 function Services() {
   return (
-    <div className="bg-white py-24">
+    <div className="bg-white py-10 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-[1640px] px-4 sm:px-6 2xl:px-10">
         <div className="grid gap-12 xl:grid-cols-[0.88fr_1.12fr]">
           <div className="max-w-3xl">
             <p className="text-sm font-semibold uppercase tracking-[0.24em] text-cicBlue">
               Services
             </p>
-            <h1 className="mt-4 text-4xl font-black leading-tight text-slate-950 md:text-5xl">
+            <h1 className="mt-4 text-3xl font-black sm:text-4xl leading-tight text-slate-950 md:text-5xl">
               CIC services for access, infrastructure, and institutional support
             </h1>
 

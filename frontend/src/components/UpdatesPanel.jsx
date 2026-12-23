@@ -6,6 +6,7 @@ import { useSiteContent } from "../context/SiteContentContext";
 import { openReference } from "../utils/references";
 import ReferenceModal from "./ReferenceModal";
 import BoldText from "./BoldText";
+import RichText from "./RichText";
 
 function CompactNoticeCard({ item, onViewMore }) {
   const descriptionRef = useRef(null);
@@ -36,7 +37,7 @@ function CompactNoticeCard({ item, onViewMore }) {
         ref={descriptionRef}
         className="mt-2 line-clamp-3 whitespace-pre-wrap break-words text-sm leading-6 text-blue-100/80"
       >
-        <BoldText>{item.description}</BoldText>
+        <RichText linkClassName="font-semibold text-cyan-200 underline underline-offset-2 transition hover:text-white">{item.description}</RichText>
       </p>
       {isTruncated ? (
         <button
@@ -102,7 +103,7 @@ function NoticeDetailModal({ notice, onClose, onOpenAttachment }) {
 
         <div className="min-h-0 overscroll-contain overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
           <p className="whitespace-pre-wrap break-words text-sm leading-7 text-slate-700 sm:text-base">
-            <BoldText>{notice.description}</BoldText>
+            <RichText>{notice.description}</RichText>
           </p>
 
           {notice.attachment?.url || notice.reference?.url ? (
@@ -222,7 +223,7 @@ function UpdatesPanel({ compact = false, title, description }) {
                       <BoldText>{item.title}</BoldText>
                     </p>
                     <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-gray-600">
-                      <BoldText>{item.description}</BoldText>
+                      <RichText>{item.description}</RichText>
                     </p>
                     {item.attachment?.url || item.reference?.url ? (
                       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">

@@ -10,7 +10,7 @@ function AboutCIC() {
             About CIC
           </p>
 
-          <h2 className="max-w-4xl text-4xl font-black leading-tight text-slate-900 md:text-5xl">
+          <h2 className="max-w-4xl text-3xl font-black sm:text-4xl leading-tight text-slate-900 md:text-5xl">
             The institute backbone for computing, connectivity, and shared
             digital infrastructure
           </h2>
